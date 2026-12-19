@@ -1,0 +1,56 @@
+
+======================================================================
+BAGIAN A - CONTOH KECIL PCA 2 DIMENSI (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Data (x1, x2): [[1.0, 2.0], [2.0, 3.0], [3.0, 3.0], [4.0, 5.0], [5.0, 7.0]]
+Langkah 1 - rata-rata         : (3.0000, 4.0000)
+Langkah 2 - data dipusatkan   : [[-2.0, -2.0], [-1.0, -1.0], [0.0, -1.0], [1.0, 1.0], [2.0, 3.0]]
+Langkah 3 - kovarians (n-1)   :
+             [[2.5000, 3.0000],
+              [3.0000, 4.0000]]
+Langkah 4 - persamaan karakteristik: lambda^2 - 6.5000 lambda + 1.0000 = 0
+             diskriminan = 6.5000^2 - 4*1.0000 = 38.2500, akar = 6.184658
+             lambda1 = 6.342329   lambda2 = 0.157671
+             vektor eigen e1 = (0.615412, 0.788205)
+             vektor eigen e2 = (-0.788205, 0.615412)
+             cek C e1 = [3.903147, 4.999058]  ~  lambda1 e1 = [3.903147, 4.999058]
+Langkah 5 - variansi dijelaskan: PC1 = 97.57%, PC2 = 2.43%
+Langkah 6 - skor PC1 tiap data  z_i = Phi_i . e1:
+             data 1: (-2)*0.615412 + (-2)*0.788205 = -2.807235
+             data 2: (-1)*0.615412 + (-1)*0.788205 = -1.403618
+             data 3: (+0)*0.615412 + (-1)*0.788205 = -0.788205
+             data 4: (+1)*0.615412 + (+1)*0.788205 = 1.403618
+             data 5: (+2)*0.615412 + (+3)*0.788205 = 3.595441
+Langkah 7 - rekonstruksi dengan 1 komponen  x_hat = rata + z*e1:
+             data 1: (1.2724, 1.7873)   asli (1, 2)
+             data 2: (2.1362, 2.8937)   asli (2, 3)
+             data 3: (2.5149, 3.3787)   asli (3, 3)
+             data 4: (3.8638, 5.1063)   asli (4, 5)
+             data 5: (5.2127, 6.8339)   asli (5, 7)
+             variansi skor PC1 = 6.342329  (= lambda1)
+
+======================================================================
+BAGIAN B - STUDI KASUS: PENGENALAN WAJAH DENGAN EIGENFACE (WAJAH SINTETIS)
+======================================================================
+   [grafik tersimpan] grafik/pca_01_contoh_manual.png
+Dataset: 8 orang x 10 gambar (32x32 piksel = 1024 dimensi)
+Data latih = 48 gambar, data uji = 32 gambar (senyum & netral)
+Jumlah eigenface (komponen) tersedia: 47
+Variansi kumulatif: 5 komp = 58.9%, 10 komp = 77.3%, 90% tercapai pada 20 komponen
+Akurasi nearest-neighbor tanpa PCA (1024 dimensi piksel): 100.00%
+Akurasi eigenface dengan  1 komponen: 62.50%
+Akurasi eigenface dengan  2 komponen: 78.12%
+Akurasi eigenface dengan  5 komponen: 96.88%
+Akurasi eigenface dengan 10 komponen: 96.88%
+Akurasi eigenface dengan 20 komponen: 100.00%
+Akurasi terbaik 100.00% pada 3 komponen (reduksi 1024 -> 3 dimensi = 0.3% ukuran awal)
+(Jurnal melaporkan tingkat keberhasilan 82,81% pada wajah asli 8 orang.)
+   [grafik tersimpan] grafik/pca_02_dataset_wajah.png
+   [grafik tersimpan] grafik/pca_03_eigenface.png
+   [grafik tersimpan] grafik/pca_04_variansi_kumulatif.png
+   [grafik tersimpan] grafik/pca_05_akurasi_vs_komponen.png
+   [grafik tersimpan] grafik/pca_06_proyeksi_2d.png
+   [grafik tersimpan] grafik/pca_07_rekonstruksi.png
+
+Kesimpulan: PCA memadatkan 1024 piksel menjadi beberapa bobot eigenface yang menyimpan
+variansi terbesar. Pencocokan wajah menjadi cepat (vektor pendek) tetapi tetap akurat.

@@ -1,0 +1,50 @@
+
+======================================================================
+BAGIAN A - MATRIKS PERBANDINGAN 3x3 (cocokkan dengan perhitungan_manual.md)
+======================================================================
+A = [[1, 3, 5], [1/3, 1, 2], [1/5, 1/2, 1]]
+Jumlah kolom: 1.533333, 4.500000, 8.000000
+Matriks ternormalisasi (elemen / jumlah kolom) dan rata-rata baris = bobot w:
+   0.652174  0.666667  0.625000   -> w1 = 0.647947
+   0.217391  0.222222  0.250000   -> w2 = 0.229871
+   0.130435  0.111111  0.125000   -> w3 = 0.122182
+A x w:
+   baris 1: 1.0000x0.647947 + 3.0000x0.229871 + 5.0000x0.122182 = 1.948470;  (A w)/w = 3.007145
+   baris 2: 0.3333x0.647947 + 1.0000x0.229871 + 2.0000x0.122182 = 0.690217;  (A w)/w = 3.002627
+   baris 3: 0.2000x0.647947 + 0.5000x0.229871 + 1.0000x0.122182 = 0.366707;  (A w)/w = 3.001318
+lambda_max = 3.003697
+CI = (3.003697 - 3)/2 = 0.001848;  CR = CI/0.58 = 0.003187  -> konsisten (<= 0.1)
+
+Persamaan karakteristik matriks resiprokal 3x3:
+   det(A - lambda I) = (1-lambda)^3 - 3(1-lambda) + a12 a23/a13 + a13/(a12 a23)
+   = (1-lambda)^3 - 3(1-lambda) + 6/5 + 5/6 = (1-lambda)^3 - 3(1-lambda) + 2.033333
+   akar real: lambda_max = 3.003695  (cek: x = 1 - lambda = -2.003695, x^3 - 3x + 2.033333 = 1.78e-15)
+   nilai eigen lain (kompleks): [-0.0018-0.1053j -0.0018+0.1053j]
+
+Metode pangkat (power method), mulai w0 = (1/3, 1/3, 1/3):
+   iterasi 1: A w = jumlah 4.677778 -> w = 0.641330, 0.237530, 0.121140
+   iterasi 2: A w = jumlah 3.021378 -> w = 0.648585, 0.229560, 0.121855
+   iterasi 3: A w = jumlah 3.002358 -> w = 0.648337, 0.229641, 0.122021
+   iterasi 4: A w = jumlah 3.003675 -> w = 0.648329, 0.229651, 0.122020
+   setelah konvergen: w = [0.648329 0.229651 0.12202 ], lambda = 3.003695
+
+======================================================================
+BAGIAN B - STUDI KASUS: BOBOT KRITERIA BEASISWA (MATRIKS JURNAL) + 39 PENDAFTAR SIMULASI
+======================================================================
+Kriteria               normalisasi vektor eigen   jurnal
+Pekerjaan orang tua         0.1014       0.1012   0.1014
+Rumah tinggal               0.2743       0.2738   0.2743
+Ekonomi                     0.4389       0.4405   0.4389
+Pendidikan                  0.1854       0.1845   0.1854
+lambda_max (normalisasi) = 4.0322, lambda_max (eigen eksak) = 4.0322, jurnal = 4.0323
+CI = 0.0107 (jurnal 0.0108), CR = 0.0119 (jurnal 0.0119) -> konsisten
+39 pendaftar (simulasi), kuota 12: skor tertinggi 0.8437, batas lolos 0.6499; jika bobot dianggap sama, 1 dari 12 penerima berubah
+Matriks 4x4 acak: 3.3% konsisten (CR <= 0.1); matriks jurnal CR = 0.0119
+   [grafik tersimpan] grafik/eig_01_contoh_manual.png
+   [grafik tersimpan] grafik/eig_02_matriks_perbandingan.png
+   [grafik tersimpan] grafik/eig_03_bobot_kriteria.png
+   [grafik tersimpan] grafik/eig_04_uji_konsistensi.png
+   [grafik tersimpan] grafik/eig_05_peringkat_pendaftar.png
+
+Kesimpulan: vektor eigen utama matriks perbandingan memberi bobot tiap kriteria, dan nilai
+eigen maksimum dipakai untuk menguji konsistensi penilaian, sehingga seleksi beasiswa objektif.

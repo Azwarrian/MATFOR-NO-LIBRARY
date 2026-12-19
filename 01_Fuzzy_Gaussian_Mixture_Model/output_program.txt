@@ -1,0 +1,64 @@
+
+======================================================================
+BAGIAN A - CONTOH KECIL FGMM 1 DIMENSI (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Data x = [1.0, 2.0, 3.0, 5.0, 6.0, 8.0]
+Awal : v = [2.0, 7.0], sigma^2 = [2.0, 2.0], w = [0.5, 0.5], q = 1.1
+Konstanta 1/2*ln(2*pi) = 0.918939;  1/2*ln(2) = 0.346574;  -ln(0.5) = 0.693147
+
+Langkah 1-3 (iterasi ke-1): ketidakmiripan d, a = (1+(q-1)d)^(-1/(q-1)), keanggotaan u
+ i    x |      d_i1      d_i2 |        a_i1        a_i2 |    u_i1    u_i2
+ 1    1 |    2.2087   10.9587 |    0.135932 0.000611456 |  0.9955  0.0045
+ 2    2 |    1.9587    8.2087 |    0.167176  0.00249586 |  0.9853  0.0147
+ 3    3 |    2.2087    5.9587 |    0.135932  0.00933332 |  0.9357  0.0643
+ 4    5 |    4.2087    2.9587 |   0.0298173   0.0748858 |  0.2848  0.7152
+ 5    6 |    5.9587    2.2087 |  0.00933332    0.135932 |  0.0643  0.9357
+ 6    8 |   10.9587    2.2087 | 0.000611456    0.135932 |  0.0045  0.9955
+
+Langkah 4 (iterasi ke-1): bobot u^q lalu perbarui parameter
+ i    x |   u_i1^q   u_i2^q
+ 1    1 |   0.9951   0.0026
+ 2    2 |   0.9838   0.0096
+ 3    3 |   0.9296   0.0488
+ 4    5 |   0.2512   0.6916
+ 5    6 |   0.0488   0.9296
+ 6    8 |   0.0026   0.9951
+   SUM u^q        = [3.2111, 2.6774]
+   SUM u^q * x    = [7.3211, 17.1645]
+   v baru         = [2.2799, 6.4110]
+ i    x |  (x-v1)^2  u^q*(x-v1)^2 |  (x-v2)^2  u^q*(x-v2)^2
+ 1    1 |    1.6383        1.6302 |   29.2789        0.0763
+ 2    2 |    0.0784        0.0771 |   19.4569        0.1877
+ 3    3 |    0.5185        0.4820 |   11.6349        0.5681
+ 4    5 |    7.3987        1.8583 |    1.9909        1.3770
+ 5    6 |   13.8388        0.6757 |    0.1689        0.1570
+ 6    8 |   32.7190        0.0853 |    2.5249        2.5125
+   SUM u^q*(x-v)^2 = [4.8086, 4.8787]
+   sigma^2 baru   = [1.4975, 1.8222]
+   SUM u          = [3.2701, 2.7299]  (dibagi n = 6)
+   w baru         = [0.5450, 0.4550]
+
+Konvergen setelah 97 iterasi:
+   v = [1.9019, 5.9368],  sigma^2 = [0.6580, 2.7595],  w = [0.4307, 0.5693]
+   Label akhir (klaster dengan u terbesar): [1, 1, 1, 2, 2, 2]
+
+======================================================================
+BAGIAN B - STUDI KASUS: SEGMENTASI CITRA MULTISPEKTRAL (DATA SIMULASI)
+======================================================================
+   [grafik tersimpan] grafik/fgmm_01_contoh_manual.png
+   [grafik tersimpan] grafik/fgmm_02_pengaruh_q.png
+Citra simulasi 120x120 piksel, 3 band (Hijau, Merah, NIR), 3 kelas: ['Air', 'Vegetasi', 'Lahan terbangun']
+
+Akurasi segmentasi (dibanding ground truth):
+   FCM                           :  91.99 %
+   GMM (EM)                      :  94.48 %
+   FGMM tanpa prior spasial      :  60.79 %
+   FGMM + HMRF (metode jurnal)   :  99.62 %
+   [grafik tersimpan] grafik/fgmm_03_hasil_segmentasi.png
+   [grafik tersimpan] grafik/fgmm_04_perbandingan_akurasi.png
+   [grafik tersimpan] grafik/fgmm_05_peta_keanggotaan.png
+   [grafik tersimpan] grafik/fgmm_06_konvergensi.png
+
+Kesimpulan: FGMM memodelkan tiap kelas sebagai Gaussian (punya kovarians sendiri),
+keanggotaan bersifat fuzzy (dikendalikan q), dan prior HMRF membuat label piksel
+konsisten dengan tetangganya -> segmentasi citra yang ber-noise jauh lebih rapi.

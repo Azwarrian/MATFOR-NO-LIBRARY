@@ -1,0 +1,58 @@
+
+======================================================================
+BAGIAN A - RANTAI MARKOV 3 MEREK (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Matriks transisi P (baris = merek sekarang, kolom = merek periode berikutnya):
+   Netflix  0.8  0.1  0.1   (jumlah 1.0)
+   Disney+  0.2  0.7  0.1   (jumlah 1.0)
+   Lainnya  0.1  0.2  0.7   (jumlah 1.0)
+Pangsa awal pi(0) = [0.4 0.3 0.3]
+pi(1):
+   Netflix : 0.4000x0.8 + 0.3000x0.2 + 0.3000x0.1 = 0.4100
+   Disney+ : 0.4000x0.1 + 0.3000x0.7 + 0.3000x0.2 = 0.3100
+   Lainnya : 0.4000x0.1 + 0.3000x0.1 + 0.3000x0.7 = 0.2800
+pi(2):
+   Netflix : 0.4100x0.8 + 0.3100x0.2 + 0.2800x0.1 = 0.4180
+   Disney+ : 0.4100x0.1 + 0.3100x0.7 + 0.2800x0.2 = 0.3140
+   Lainnya : 0.4100x0.1 + 0.3100x0.1 + 0.2800x0.7 = 0.2680
+pi(3):
+   Netflix : 0.4180x0.8 + 0.3140x0.2 + 0.2680x0.1 = 0.4240
+   Disney+ : 0.4180x0.1 + 0.3140x0.7 + 0.2680x0.2 = 0.3152
+   Lainnya : 0.4180x0.1 + 0.3140x0.1 + 0.2680x0.7 = 0.2608
+
+Steady state dari persamaan pi = pi P dan pi1 + pi2 + pi3 = 1:
+   (i)  pi1 = 0.8 pi1 + 0.2 pi2 + 0.1 pi3  ->  2 pi1 = 2 pi2 + pi3
+   (ii) pi2 = 0.1 pi1 + 0.7 pi2 + 0.2 pi3  ->  3 pi2 = pi1 + 2 pi3
+   hasil: pi1 = 7/16, pi2 = 5/16, pi3 = 4/16
+   = 0.4375, 0.3125, 0.2500
+Cek metode eigen: nilai eigen P = [1.  0.6 0.6], vektor eigen kiri (lambda=1) dinormalisasi = [0.4375 0.3125 0.25  ]
+Cek: pi x P = [0.4375 0.3125 0.25  ] (sama dengan pi)
+pi(t) dibulatkan 4 desimal sama dengan steady state mulai periode t = 16
+
+======================================================================
+BAGIAN B - STUDI KASUS: 8 PLATFORM STREAMING, 36 PERIODE (DATA SIMULASI)
+======================================================================
+Matriks transisi (simulasi), baris = merek sekarang:
+    Netflix  Disney+   HBO GO  Prime V      VIU     WeTV  Bioskop  Lainnya
+     0.8883   0.0205   0.0000   0.0203   0.0137   0.0139   0.0150   0.0284   <- Netflix (jumlah 1.0000)
+     0.0605   0.7439   0.0000   0.0436   0.0293   0.0298   0.0322   0.0608   <- Disney+ Hotstar (jumlah 1.0000)
+     0.1009   0.0732   0.5000   0.0726   0.0488   0.0496   0.0537   0.1013   <- HBO GO (jumlah 1.0000)
+     0.0404   0.0293   0.0000   0.8290   0.0195   0.0198   0.0215   0.0405   <- Prime Video (jumlah 1.0000)
+     0.0505   0.0366   0.0000   0.0363   0.7744   0.0248   0.0268   0.0506   <- VIU (jumlah 1.0000)
+     0.0605   0.0439   0.0000   0.0436   0.0293   0.7298   0.0322   0.0608   <- WeTV (jumlah 1.0000)
+     0.0363   0.0263   0.0000   0.0261   0.0176   0.0179   0.8393   0.0365   <- Bioskop Online (jumlah 1.0000)
+     0.0283   0.0205   0.0000   0.0203   0.0137   0.0139   0.0150   0.8884   <- Lainnya (jumlah 1.0000)
+
+Steady state (sistem persamaan): Netflix 26.6%, Disney+ Hotstar 9.0%, HBO GO 0.0%, Prime Video 13.4%, VIU 7.2%, WeTV 6.1%, Bioskop Online 11.0%, Lainnya 26.7%
+Steady state (vektor eigen)     : 26.6%, 9.0%, 0.0%, 13.4%, 7.2%, 6.1%, 11.0%, 26.7%
+Pangsa periode 36               : 26.6%, 9.0%, 0.0%, 13.4%, 7.2%, 6.1%, 11.0%, 26.7%
+Steady state tercapai (pangsa dibulatkan 3 desimal = steady state) pada periode 34 (jurnal: periode 34)
+Nilai eigen terbesar kedua |lambda2| = 0.8600 -> selisih mengecil kira-kira 0.8600^t
+   [grafik tersimpan] grafik/markov_01_contoh_manual.png
+   [grafik tersimpan] grafik/markov_02_matriks_transisi.png
+   [grafik tersimpan] grafik/markov_03_pangsa_pasar_36_periode.png
+   [grafik tersimpan] grafik/markov_04_awal_vs_steady_state.png
+   [grafik tersimpan] grafik/markov_05_konvergensi.png
+
+Kesimpulan: rantai Markov memprediksi pangsa pasar periode demi periode dan keseimbangan
+jangka panjangnya (steady state), sehingga perusahaan tahu merek mana yang akan bertahan.

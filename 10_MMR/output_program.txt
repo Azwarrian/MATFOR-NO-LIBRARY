@@ -1,0 +1,97 @@
+
+======================================================================
+BAGIAN A - CONTOH 4 KALIMAT (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Judul (query) : 'Banjir Jakarta' -> ['banjir', 'jakarta']
+   S1: 'Banjir merendam Jakarta'                  -> ['banjir', 'rendam', 'jakarta']
+   S2: 'Banjir di Jakarta merendam rumah'         -> ['banjir', 'jakarta', 'rendam', 'rumah']
+   S3: 'Warga Jakarta mulai mengungsi'            -> ['warga', 'jakarta', 'ungsi']
+   S4: 'Bantuan dikirim untuk korban banjir'      -> ['bantu', 'kirim', 'korban', 'banjir']
+
+N = 4 kalimat. idf = log10(N/df):
+   banjir   df = 3  idf = log10(4/3) = 0.124939
+   rendam   df = 2  idf = log10(4/2) = 0.301030
+   jakarta  df = 3  idf = log10(4/3) = 0.124939
+   rumah    df = 1  idf = log10(4/1) = 0.602060
+   warga    df = 1  idf = log10(4/1) = 0.602060
+   ungsi    df = 1  idf = log10(4/1) = 0.602060
+   bantu    df = 1  idf = log10(4/1) = 0.602060
+   kirim    df = 1  idf = log10(4/1) = 0.602060
+   korban   df = 1  idf = log10(4/1) = 0.602060
+
+Bobot TF-IDF (baris = kalimat):
+          banjir   rendam  jakarta    rumah    warga    ungsi    bantu    kirim   korban   |vektor|
+   Q    0.124939 0.000000 0.124939 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000   0.176690
+   S1   0.124939 0.301030 0.124939 0.000000 0.000000 0.000000 0.000000 0.000000 0.000000   0.349054
+   S2   0.124939 0.301030 0.124939 0.602060 0.000000 0.000000 0.000000 0.000000 0.000000   0.695927
+   S3   0.000000 0.000000 0.124939 0.000000 0.602060 0.602060 0.000000 0.000000 0.000000   0.860559
+   S4   0.124939 0.000000 0.000000 0.000000 0.000000 0.000000 0.602060 0.602060 0.602060   1.050256
+
+Cosine kalimat vs judul:
+   cos(S1, Q) = 0.031219 / (0.349054 x 0.176690) = 0.506197
+   cos(S2, Q) = 0.031219 / (0.695927 x 0.176690) = 0.253892
+   cos(S3, Q) = 0.015610 / (0.860559 x 0.176690) = 0.102660
+   cos(S4, Q) = 0.015610 / (1.050256 x 0.176690) = 0.084118
+
+Cosine antar kalimat:
+   cos(S1, S2) = 0.121838 / (0.349054 x 0.695927) = 0.501566
+   cos(S1, S3) = 0.015610 / (0.349054 x 0.860559) = 0.051966
+   cos(S1, S4) = 0.015610 / (0.349054 x 1.050256) = 0.042580
+   cos(S2, S3) = 0.015610 / (0.695927 x 0.860559) = 0.026065
+   cos(S2, S4) = 0.015610 / (0.695927 x 1.050256) = 0.021357
+   cos(S3, S4) = 0.000000 / (0.860559 x 1.050256) = 0.000000
+
+MMR dengan lambda = 0.7:
+   Iterasi 1:
+      S1: 0.7 x 0.506197 - 0.3 x 0 = 0.354338
+      S2: 0.7 x 0.253892 - 0.3 x 0 = 0.177724
+      S3: 0.7 x 0.102660 - 0.3 x 0 = 0.071862
+      S4: 0.7 x 0.084118 - 0.3 x 0 = 0.058882
+      -> pilih S1
+   Iterasi 2:
+      S2: 0.7 x 0.253892 - 0.3 x 0.501566 = 0.027254
+      S3: 0.7 x 0.102660 - 0.3 x 0.051966 = 0.056272
+      S4: 0.7 x 0.084118 - 0.3 x 0.042580 = 0.046108
+      -> pilih S3
+   Iterasi 3:
+      S2: 0.7 x 0.253892 - 0.3 x 0.501566 = 0.027254
+      S4: 0.7 x 0.084118 - 0.3 x 0.042580 = 0.046108
+      -> pilih S4
+
+Ringkasan 2 kalimat MMR        : ['S1', 'S3']
+Ringkasan 2 kalimat relevansi  : ['S1', 'S2']  (S2 hampir sama dengan S1, cos = 0.5016)
+Ringkasan 3 kalimat MMR        : ['S1', 'S3', 'S4']
+
+======================================================================
+BAGIAN B - STUDI KASUS: PERINGKASAN 30 BERITA (DATA SIMULASI)
+======================================================================
+30 berita, 14-19 kalimat per berita, ringkasan = 30% (dibulatkan ke atas), 4 aspek penting per berita
+   Lead (kalimat awal)     : precision  55.0%  recall  72.5%  F  62.4%  redundansi 0.049  relevansi 0.115
+   Relevansi saja (λ = 1)  : precision  56.1%  recall  73.3%  F  63.5%  redundansi 0.156  relevansi 0.239
+   MMR (λ = 0.7)           : precision  71.1%  recall  93.3%  F  80.6%  redundansi 0.079  relevansi 0.217
+Pengaruh lambda (rata-rata 30 berita):
+   lambda 0.0: P  56.0%  R  74.2%  F  63.7%  redundansi 0.002
+   lambda 0.1: P  52.9%  R  70.0%  F  60.1%  redundansi 0.002
+   lambda 0.2: P  56.0%  R  74.2%  F  63.7%  redundansi 0.005
+   lambda 0.3: P  75.8%  R  99.2%  F  85.8%  redundansi 0.025
+   lambda 0.4: P  75.8%  R  99.2%  F  85.8%  redundansi 0.026
+   lambda 0.5: P  75.8%  R  99.2%  F  85.8%  redundansi 0.033
+   lambda 0.6: P  75.1%  R  98.3%  F  85.0%  redundansi 0.046
+   lambda 0.7: P  71.1%  R  93.3%  F  80.6%  redundansi 0.079
+   lambda 0.8: P  64.2%  R  84.2%  F  72.7%  redundansi 0.117
+   lambda 0.9: P  61.0%  R  80.0%  F  69.1%  redundansi 0.136
+   lambda 1.0: P  56.1%  R  73.3%  F  63.5%  redundansi 0.156
+   [grafik tersimpan] grafik/mmr_01_contoh_manual.png
+Contoh grafik 2: berita ke-9 ('kebakaran hutan'), aspek tercakup relevansi saja = 2, MMR = 4
+   Relevansi saja (λ = 1): aspek kalimat terpilih = ['pemadaman', 'luas', 'luas', 'luas', 'pemadaman', 'pengisi']
+                           P = 0.3333, R = 0.5000, F = 0.4000
+   MMR (λ = 0.7)         : aspek kalimat terpilih = ['pemadaman', 'luas', 'pengisi', 'luas', 'hukum', 'asap']
+                           P = 0.6667, R = 1.0000, F = 0.8000
+   [grafik tersimpan] grafik/mmr_02_pilihan_kalimat_satu_berita.png
+   [grafik tersimpan] grafik/mmr_03_matriks_kemiripan_kalimat.png
+   [grafik tersimpan] grafik/mmr_04_perbandingan_metode.png
+   [grafik tersimpan] grafik/mmr_05_pengaruh_lambda.png
+
+Kesimpulan: MMR memilih kalimat yang relevan dengan judul TETAPI tidak mirip kalimat
+yang sudah dipilih, sehingga ringkasan berita mencakup lebih banyak informasi penting
+dan tidak berisi kalimat yang berulang.

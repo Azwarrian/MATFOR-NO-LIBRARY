@@ -1,0 +1,71 @@
+
+======================================================================
+BAGIAN A - CONTOH KECIL EM-GMM 1 DIMENSI (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Data x = [2.0, 3.0, 4.0, 6.0, 7.0, 9.0]
+Awal : mu = [3.0, 7.0], sigma^2 = [2.0, 2.0], pi = [0.5, 0.5]
+1/sqrt(2*pi*2) = 0.282095
+
+E-step (iterasi ke-1):
+ i   x |  N(x|3,2)  N(x|7,2) |    pi*N1    pi*N2   jumlah |  gamma1  gamma2
+ 1   2 |  0.219696  0.000545 | 0.109848 0.000272 0.110120 |  0.9975  0.0025
+ 2   3 |  0.282095  0.005167 | 0.141047 0.002583 0.143631 |  0.9820  0.0180
+ 3   4 |  0.219696  0.029733 | 0.109848 0.014866 0.124714 |  0.8808  0.1192
+ 4   6 |  0.029733  0.219696 | 0.014866 0.109848 0.124714 |  0.1192  0.8808
+ 5   7 |  0.005167  0.282095 | 0.002583 0.141047 0.143631 |  0.0180  0.9820
+ 6   9 |  0.000035  0.103777 | 0.000017 0.051888 0.051906 |  0.0003  0.9997
+
+M-step (iterasi ke-1):
+ i   x |    g1*x    g2*x |  g1*(x-mu1)^2  g2*(x-mu2)^2
+ 1   2 |  1.9951  0.0049 |        1.2180        0.0675
+ 2   3 |  2.9460  0.0540 |        0.0108        0.3211
+ 3   4 |  3.5232  0.4768 |        0.7055        1.2401
+ 4   6 |  0.7152  5.2848 |        0.9990        1.3226
+ 5   7 |  0.1259  6.8741 |        0.2729        0.0499
+ 6   9 |  0.0030  8.9970 |        0.0117        3.1482
+   N_k = SUM gamma          = [2.9979, 3.0021]
+   SUM gamma*x              = [9.3084, 21.6916]
+   mu baru                  = [3.1050, 7.2254]
+   SUM gamma*(x-mu_baru)^2  = [3.2179, 6.1494]
+   sigma^2 baru             = [1.0734, 2.0483]
+   pi baru                  = [0.4996, 0.5004]
+
+Suku log-likelihood per data:
+ i   x | p(x) lama ln p lama | p(x) baru ln p baru
+ 1   2 |  0.110120   -2.2062 |  0.109113   -2.2154
+ 2   3 |  0.143631   -1.9405 |  0.193192   -1.6441
+ 3   4 |  0.124714   -2.0817 |  0.143486   -1.9415
+ 4   6 |  0.124714   -2.0817 |  0.100553   -2.2971
+ 5   7 |  0.143631   -1.9405 |  0.137918   -1.9811
+ 6   9 |  0.051906   -2.9583 |  0.064659   -2.7386
+
+Log-likelihood sebelum iterasi : ln L = -13.2090
+Log-likelihood sesudah iterasi : ln L = -12.8178   (naik -> model makin cocok)
+
+Konvergen setelah 7 iterasi: mu = [2.9800, 7.2551], sigma^2 = [0.6669, 1.7853], pi = [0.4885, 0.5115], ln L = -12.6718
+
+======================================================================
+BAGIAN B - STUDI KASUS: SEGMENTASI HARGA RUMAH (DATA SIMULASI)
+======================================================================
+   [grafik tersimpan] grafik/gmm_01_contoh_manual.png
+Jumlah rumah: 550 | fitur: log10(harga juta Rp) dan luas bangunan (m2)
+BIC per jumlah klaster: K=1: 2327.1, K=2: 1767.6, K=3: 1552.9, K=4: 1572.3, K=5: 1599.1, K=6: 1631.1
+-> jumlah klaster terbaik (BIC terkecil) = 3
+
+Hasil GMM (3 klaster):
+   Profil rendah   : n = 271, harga rata-rata ~ Rp 1.12 M, luas ~ 74 m2, bobot pi = 0.486
+   Profil menengah : n = 182, harga rata-rata ~ Rp 3.25 M, luas ~ 151 m2, bobot pi = 0.333
+   Profil tinggi   : n =  97, harga rata-rata ~ Rp 9.70 M, luas ~ 339 m2, bobot pi = 0.181
+   Silhouette GMM   = 0.6219 (jurnal melaporkan 0,60866 pada data aslinya)
+   Silhouette K-Means = 0.6268
+   Kecocokan dengan segmen sebenarnya: GMM 97.1% | K-Means 96.0%
+   Rumah dengan keanggotaan 'ragu' (prob. maks < 0,8): 16 rumah -> diberi info probabilitas
+   [grafik tersimpan] grafik/gmm_02_segmentasi_rumah.png
+   [grafik tersimpan] grafik/gmm_03_kmeans_vs_gmm.png
+   [grafik tersimpan] grafik/gmm_04_bic.png
+   [grafik tersimpan] grafik/gmm_05_loglikelihood.png
+   [grafik tersimpan] grafik/gmm_06_probabilitas_keanggotaan.png
+
+Kesimpulan: GMM cocok untuk segmentasi harga rumah karena tiap segmen boleh punya
+sebaran berbentuk elips (kovarians berbeda) dan setiap rumah mendapat probabilitas
+masuk tiap segmen. EM menjamin log-likelihood naik di setiap iterasi.

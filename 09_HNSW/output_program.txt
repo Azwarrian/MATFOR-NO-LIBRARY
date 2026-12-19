@@ -1,0 +1,61 @@
+
+======================================================================
+BAGIAN A - GRAF HNSW KECIL & SATU PENCARIAN (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Rumus lapisan: l = floor(-ln(U) * mL), mL = 1/ln(M). Contoh M = 2 -> mL = 1/ln2 = 1.4427
+   U = 0.9: -ln(0.9) * 1.4427 = 0.1520 -> l = 0
+   U = 0.4: -ln(0.4) * 1.4427 = 1.3219 -> l = 1
+   U = 0.2: -ln(0.2) * 1.4427 = 2.3219 -> l = 2
+   U = 0.1: -ln(0.1) * 1.4427 = 3.3219 -> l = 3
+
+Titik (dimasukkan berurutan) dan lapisan maksimumnya:
+   A = (2, 8), lapisan 2
+   B = (4, 9), lapisan 0
+   C = (7, 8), lapisan 1
+   D = (9, 6), lapisan 0
+   E = (8, 2), lapisan 1
+   F = (5, 3), lapisan 0
+   G = (2, 4), lapisan 0
+   H = (5, 6), lapisan 0
+Entry point = A, lapisan teratas = 2  (M = 2, M0 = 4, efConstruction = 4)
+
+Graf hasil konstruksi (daftar tetangga per lapisan):
+   lapisan 2: A:
+   lapisan 1: A:CE  C:AE  E:AC
+   lapisan 0: A:BCG  B:ACD  C:ABDH  D:BCE  E:CDF  F:CEGH  G:AF  H:CF
+
+Cari 1 tetangga terdekat dari q = (6, 2) dengan ef = 2 di lapisan 0
+   jarak kuadrat entry point A: (6-2)^2 + (2-8)^2 = 52
+   lapisan 2: kunjungi A (d=52) -> hitung tetangga: (tidak ada tetangga baru)
+   lapisan 1: kunjungi A (d=52) -> hitung tetangga: C=37, E=4
+   lapisan 1: kunjungi E (d=4) -> hitung tetangga: (tidak ada tetangga baru)
+   lapisan 0: kunjungi E (d=4) -> hitung tetangga: D=25, C=37, F=2
+   lapisan 0: kunjungi F (d=2) -> hitung tetangga: G=20, H=17
+   HASIL: titik terdekat = F dengan jarak kuadrat 2
+   Jumlah perhitungan jarak HNSW = 10 (brute force = 8)
+   Cek brute force: A=52, B=53, C=37, D=25, E=4, F=2, G=20, H=17 -> terdekat F
+
+======================================================================
+BAGIAN B - STUDI KASUS: PENCARIAN VEKTOR CEPAT (DATA SIMULASI)
+======================================================================
+   [grafik tersimpan] grafik/hnsw_01_graf_contoh_manual.png
+Graf 2D: 400 titik, lapisan teratas = 4; ditampilkan lapisan [2, 1, 0]
+   [grafik tersimpan] grafik/hnsw_02_lapisan_dan_jalur_pencarian.png
+   N =   250: rata-rata hitung jarak/query =   204.9 (brute force 250), recall@10 = 99.7%
+   N =   500: rata-rata hitung jarak/query =   269.3 (brute force 500), recall@10 = 99.8%
+   N =  1000: rata-rata hitung jarak/query =   312.1 (brute force 1000), recall@10 = 98.0%
+   N =  2000: rata-rata hitung jarak/query =   332.9 (brute force 2000), recall@10 = 95.6%
+   N =  4000: rata-rata hitung jarak/query =   338.9 (brute force 4000), recall@10 = 84.2%
+   ef =  10: recall@10 =  57.6%, hitung jarak/query =   166.2
+   ef =  20: recall@10 =  72.6%, hitung jarak/query =   234.4
+   ef =  40: recall@10 =  84.2%, hitung jarak/query =   338.9
+   ef =  80: recall@10 =  94.8%, hitung jarak/query =   527.7
+   ef = 160: recall@10 =  99.1%, hitung jarak/query =   846.7
+Sebaran lapisan (N=4000, M=8): l=0: 3478, l=1: 459, l=2: 52, l=3: 10, l=4: 1
+   [grafik tersimpan] grafik/hnsw_03_hitung_jarak_vs_N.png
+   [grafik tersimpan] grafik/hnsw_04_recall_vs_ef.png
+   [grafik tersimpan] grafik/hnsw_05_sebaran_lapisan.png
+
+Kesimpulan: HNSW hanya menghitung jarak ke sebagian kecil vektor, sehingga pencarian
+tetangga terdekat (misalnya di vector database / sistem rekomendasi) tetap cepat walau
+datanya jutaan, dengan recall yang bisa diatur lewat parameter ef.

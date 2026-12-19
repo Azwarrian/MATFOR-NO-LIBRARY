@@ -1,0 +1,49 @@
+
+======================================================================
+BAGIAN A - SISTEM 3 PERSAMAAN (cocokkan dengan perhitungan_manual.md)
+======================================================================
+   2x +  y + 3z = 19
+    x + 2y +  z = 12
+   3x +  y + 2z = 17
+Eliminasi maju (tanpa tukar baris, seperti hitungan manual):
+   R2 <- R2 - (0.500000) x R1: [1.000000, 2.000000, 1.000000, 12.000000] -> [0.000000, 1.500000, -0.500000, 2.500000]
+   R3 <- R3 - (1.500000) x R1: [3.000000, 1.000000, 2.000000, 17.000000] -> [0.000000, -0.500000, -2.500000, -11.500000]
+   R3 <- R3 - (-0.333333) x R2: [0.000000, -0.500000, -2.500000, -11.500000] -> [0.000000, 0.000000, -2.666667, -10.666667]
+Matriks segitiga atas [U | c]:
+     2.000000    1.000000    3.000000   19.000000
+     0.000000    1.500000   -0.500000    2.500000
+     0.000000    0.000000   -2.666667  -10.666667
+Substitusi balik:
+   z = -10.666667 / -2.666667 = 4.000000
+   y = (2.500000 - (-0.500000) x 4.000000) / 1.500000 = 3.000000
+   x = (19.000000 - 1.000000 x 3.000000 - 3.000000 x 4.000000) / 2.000000 = 2.000000
+Solusi: x = 2.0000, y = 3.0000, z = 4.0000
+Cek A x solusi = [19. 12. 17.] (= b = [19. 12. 17.])
+Determinan = hasil kali diagonal U = 2.0000 x 1.5000 x -2.666667 = -8.0000 (cek ekspansi kofaktor: -8.0000)
+Dengan pivoting parsial hasilnya sama: [2. 3. 4.]
+
+======================================================================
+BAGIAN B - STUDI KASUS: APLIKASI PENYELESAIAN SISTEM PERSAMAAN LINEAR
+======================================================================
+   pivot kecil e = 1e-02: galat tanpa pivoting 8.88e-16 | dengan pivoting 0.00e+00
+   pivot kecil e = 1e-06: galat tanpa pivoting 2.88e-11 | dengan pivoting 0.00e+00
+   pivot kecil e = 1e-10: galat tanpa pivoting 8.27e-08 | dengan pivoting 0.00e+00
+   pivot kecil e = 1e-14: galat tanpa pivoting 7.99e-04 | dengan pivoting 0.00e+00
+   pivot kecil e = 1e-18: galat tanpa pivoting 1.00e+00 | dengan pivoting 0.00e+00
+   n =  10: operasi        905 (2/3 n^3 =          667) | waktu program     0.07 ms | Gauss-Jordan     0.06 ms | selisih solusi 1.4e-17
+   n =  20: operasi      6,310 (2/3 n^3 =        5,333) | waktu program     0.20 ms | Gauss-Jordan     0.29 ms | selisih solusi 2.8e-17
+   n =  40: operasi     46,620 (2/3 n^3 =       42,667) | waktu program     1.10 ms | Gauss-Jordan     2.11 ms | selisih solusi 2.1e-17
+   n =  80: operasi    357,240 (2/3 n^3 =      341,333) | waktu program     7.16 ms | Gauss-Jordan    14.61 ms | selisih solusi 2.1e-17
+   n = 160: operasi  2,794,480 (2/3 n^3 =    2,730,667) | waktu program    54.07 ms | Gauss-Jordan   125.13 ms | selisih solusi 1.0e-17
+   n = 320: operasi 22,100,960 (2/3 n^3 =   21,845,333) | waktu program   442.77 ms | Gauss-Jordan  1054.51 ms | selisih solusi 1.0e-17
+   Interpolasi suhu (simulasi) jam 6, 9, 12, 15, 18 -> polinomial derajat 4, t = (jam - 12)/6:
+   T(t) = 32.0000 t^0 + 2.8333 t^1 + -9.8333 t^2 + -1.3333 t^3 + 3.3333 t^4
+   perkiraan suhu jam 10.30 = 30.71 derajat C
+   [grafik tersimpan] grafik/gauss_01_langkah_eliminasi.png
+   [grafik tersimpan] grafik/gauss_02_tiga_bidang.png
+   [grafik tersimpan] grafik/gauss_03_pentingnya_pivoting.png
+   [grafik tersimpan] grafik/gauss_04_kompleksitas.png
+   [grafik tersimpan] grafik/gauss_05_aplikasi_interpolasi.png
+
+Kesimpulan: eliminasi Gauss mengubah sistem persamaan menjadi segitiga atas, lalu substitusi balik
+memberi solusinya secara sistematis; pivoting membuatnya stabil, dan cara ini dapat diotomatiskan.

@@ -1,0 +1,51 @@
+
+======================================================================
+BAGIAN A - CONTOH HITUNGAN (cocokkan dengan perhitungan_manual.md)
+======================================================================
+(1) Prosedur nilai Bayes seperti jurnal: pasien memilih gejala G04 (0.9) dan G12 (0.7)
+   1) S = 0.9 + 0.7 = 1.6000
+   2) P(G04) = 0.9 / 1.6000 = 0.562500
+   2) P(G12) = 0.7 / 1.6000 = 0.437500
+   3) P(E) = 0.562500 x 0.9 + 0.437500 x 0.7 = 0.812500
+   4) P(G04|E) = 0.9 x 0.562500 / 0.812500 = 0.623077
+   4) P(G12|E) = 0.7 x 0.437500 / 0.812500 = 0.376923
+   5) nilai Bayes = 0.9 x 0.623077 + 0.7 x 0.376923 = 0.824615  (82.46%)
+
+(2) Teorema Bayes klasik: 3 penyakit, pasien punya gejala G1 dan G2
+   P(P1) x P(G1|P1) x P(G2|P1) = 0.5 x 0.8 x 0.7 = 0.280000
+   P(P2) x P(G1|P2) x P(G2|P2) = 0.3 x 0.3 x 0.9 = 0.081000
+   P(P3) x P(G1|P3) x P(G2|P3) = 0.2 x 0.6 x 0.2 = 0.024000
+   P(E) = 0.280000 + 0.081000 + 0.024000 = 0.385000
+   P(P1|G1,G2) = 0.280000 / 0.385000 = 0.727273
+   P(P2|G1,G2) = 0.081000 / 0.385000 = 0.210390
+   P(P3|G1,G2) = 0.024000 / 0.385000 = 0.062338
+   -> paling mungkin P1 (72.73%)
+
+   Pembaruan bertahap (hanya G1 dulu):
+   P(G1) = 0.5 x 0.8 + 0.3 x 0.3 + 0.2 x 0.6 = 0.610000
+   P(P|G1) = 0.655738, 0.147541, 0.196721
+   lalu G2: P(P|G1,G2) = 0.727273, 0.210390, 0.062338  (sama dengan di atas)
+
+======================================================================
+BAGIAN B - STUDI KASUS: SISTEM PAKAR 14 PENYAKIT x 26 GEJALA (DATA SIMULASI)
+======================================================================
+Basis pengetahuan: 14 penyakit, 26 gejala, 66 aturan gejala-penyakit
+Uji 30 kasus: Teorema Bayes benar 29/30 = 96.7%  | hitung gejala cocok 27/30 = 90.0%  (jurnal: 25/30 = 83,3%)
+Uji 2000 kasus: Teorema Bayes 93.0% | hitung gejala cocok 86.2%
+   1-2 gejala dilaporkan: Bayes  85.1%  cocok  65.9%  (n = 296)
+   3-3 gejala dilaporkan: Bayes  88.9%  cocok  81.2%  (n = 404)
+   4-4 gejala dilaporkan: Bayes  94.1%  cocok  87.4%  (n = 476)
+   5-5 gejala dilaporkan: Bayes  96.9%  cocok  94.6%  (n = 426)
+   6-30 gejala dilaporkan: Bayes  97.5%  cocok  96.0%  (n = 398)
+Rata-rata P(penyakit|gejala) tertinggi: saat benar 0.953, saat salah 0.669
+Pasien contoh (penyakit sebenarnya P05), gejala: ['G01', 'G02', 'G09', 'G15', 'G17']
+   P(penyakit|gejala) teratas: P05 99.8%, P01 0.2%, P14 0.1%, P12 0.0%
+   nilai Bayes cara jurnal untuk P05 (gejala ['G01', 'G02', 'G09', 'G15', 'G17'] = [0.9, 0.9, 0.7, 0.4, 0.9]) = 0.8422
+   [grafik tersimpan] grafik/bayes_01_contoh_manual.png
+   [grafik tersimpan] grafik/bayes_02_basis_pengetahuan.png
+   [grafik tersimpan] grafik/bayes_03_pembaruan_posterior.png
+   [grafik tersimpan] grafik/bayes_04_akurasi.png
+   [grafik tersimpan] grafik/bayes_05_matriks_kebingungan.png
+
+Kesimpulan: Teorema Bayes menggabungkan peluang awal dengan peluang gejala dari pakar,
+sehingga sistem pakar dapat memberi peringkat penyakit yang paling mungkin dari gejala pasien.
