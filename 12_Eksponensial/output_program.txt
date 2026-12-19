@@ -1,0 +1,64 @@
+
+======================================================================
+BAGIAN A - SES 8 BULAN, ALPHA = 0.3 (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Data penjualan X = [20, 24, 22, 26, 23, 25, 21, 24], alpha = 0.3, F1 = X1 = 20
+ t   X(t)   F(t)                                   e = X - F     |e|      e^2     |e|/X
+ 1     20   20.000000 (= X1)
+ 2     24   20.000000 = 0.3x20 + 0.7x20.000000         4.000000  4.000000  16.000000  0.166667
+ 3     22   21.200000 = 0.3x24 + 0.7x20.000000         0.800000  0.800000   0.640000  0.036364
+ 4     26   21.440000 = 0.3x22 + 0.7x21.200000         4.560000  4.560000  20.793600  0.175385
+ 5     23   22.808000 = 0.3x26 + 0.7x21.440000         0.192000  0.192000   0.036864  0.008348
+ 6     25   22.865600 = 0.3x23 + 0.7x22.808000         2.134400  2.134400   4.555663  0.085376
+ 7     21   23.505920 = 0.3x25 + 0.7x22.865600        -2.505920  2.505920   6.279635  0.119330
+ 8     24   22.754144 = 0.3x21 + 0.7x23.505920         1.245856  1.245856   1.552157  0.051911
+Ramalan bulan ke-9: F9 = 0.3x24 + 0.7x22.754144 = 23.127901
+
+Jumlah |e| = 15.438176  -> MAD  = 15.438176 / 7 = 2.205454
+Jumlah e^2 = 49.857920  -> MSE  = 49.857920 / 7 = 7.122560
+Jumlah |e|/X = 0.643379 -> MAPE = 0.643379 / 7 x 100% = 9.1911%
+
+Bobot eksponensial w_k = alpha (1 - alpha)^k untuk alpha = 0.3:
+   k = 0: 0.3 x 0.7^0 = 0.300000   (dikalikan ke X bulan ke-8)
+   k = 1: 0.3 x 0.7^1 = 0.210000   (dikalikan ke X bulan ke-7)
+   k = 2: 0.3 x 0.7^2 = 0.147000   (dikalikan ke X bulan ke-6)
+   k = 3: 0.3 x 0.7^3 = 0.102900   (dikalikan ke X bulan ke-5)
+   k = 4: 0.3 x 0.7^4 = 0.072030   (dikalikan ke X bulan ke-4)
+   k = 5: 0.3 x 0.7^5 = 0.050421   (dikalikan ke X bulan ke-3)
+   k = 6: 0.3 x 0.7^6 = 0.035295   (dikalikan ke X bulan ke-2)
+   k = 7: 0.3 x 0.7^7 = 0.024706   (dikalikan ke X bulan ke-1)
+   sisa bobot untuk F1 = 0.7^8 = 0.057648;  jumlah semua bobot = 1.000000
+   cek: jumlah bobot x data = 23.127901 (sama dengan F9)
+
+MAPE untuk alpha lain (data yang sama):
+   alpha 0.1: MAPE = 11.5862%  F9 = 21.8380
+   alpha 0.2: MAPE = 10.2211%  F9 = 22.7395
+   alpha 0.3: MAPE = 9.1911%  F9 = 23.1279
+   alpha 0.4: MAPE = 8.9836%  F9 = 23.2671
+   alpha 0.5: MAPE = 9.0864%  F9 = 23.3125
+   alpha 0.6: MAPE = 9.7724%  F9 = 23.3495
+   alpha 0.7: MAPE = 10.5271%  F9 = 23.4212
+   alpha 0.8: MAPE = 11.3649%  F9 = 23.5476
+   alpha 0.9: MAPE = 12.3088%  F9 = 23.7383
+
+======================================================================
+BAGIAN B - STUDI KASUS: PERAMALAN PENJUALAN 4 PRODUK (DATA SIMULASI)
+======================================================================
+Kasur  : alpha terbaik 0.3 | MAD 3.01 MSE 16.32 MAPE 14.64% | ramalan Feb 2023 = 23.65   (jurnal: alpha 0.3, ramalan 23.65, MAPE 14.68%)
+Lemari : alpha terbaik 0.2 | MAD 2.83 MSE 13.62 MAPE 16.59% | ramalan Feb 2023 = 18.36   (jurnal: alpha 0.2, ramalan 18.35, MAPE 16.6%)
+Meja   : alpha terbaik 0.3 | MAD 3.40 MSE 17.27 MAPE 17.35% | ramalan Feb 2023 = 25.77   (jurnal: alpha 0.3, ramalan 25.8, MAPE 17.44%)
+Kursi  : alpha terbaik 0.2 | MAD 4.13 MSE 28.79 MAPE 15.82% | ramalan Feb 2023 = 27.57   (jurnal: -)
+
+Perbandingan MAPE dengan metode sederhana:
+   Kasur  : naif (bulan lalu) 19.60% | rata-rata 3 bulan 15.24% | SES alpha 0.3 14.64%
+   Lemari : naif (bulan lalu) 21.02% | rata-rata 3 bulan 16.41% | SES alpha 0.2 16.59%
+   Meja   : naif (bulan lalu) 23.21% | rata-rata 3 bulan 17.81% | SES alpha 0.3 17.35%
+   Kursi  : naif (bulan lalu) 20.76% | rata-rata 3 bulan 16.66% | SES alpha 0.2 15.82%
+   [grafik tersimpan] grafik/eks_01_contoh_manual.png
+   [grafik tersimpan] grafik/eks_02_bobot_eksponensial.png
+   [grafik tersimpan] grafik/eks_03_peramalan_4_produk.png
+   [grafik tersimpan] grafik/eks_04_mape_vs_alpha.png
+   [grafik tersimpan] grafik/eks_05_respons_alpha_dan_perbandingan.png
+
+Kesimpulan: pemulusan eksponensial memberi bobot alpha(1-alpha)^k yang meluruh
+eksponensial, sehingga ramalan mengikuti pola penjualan tetapi tidak ikut naik-turun acak.

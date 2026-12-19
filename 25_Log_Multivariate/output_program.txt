@@ -1,0 +1,55 @@
+
+======================================================================
+BAGIAN A - 5 DATA LATIH, 2 FITUR (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Data latih (x1, x2): (2, 2), (3, 4), (4, 4), (5, 6), (6, 9)
+Rata-rata m = (4, 5)
+Selisih x - m: (-2, -3), (-1, -1), (0, -1), (1, 1), (2, 4)
+var(x1) = SUM d1^2 / 5 = 10 / 5 = 2.0000
+var(x2) = SUM d2^2 / 5 = 28 / 5 = 5.6000
+cov(x1, x2) = SUM d1 d2 / 5 = 16 / 5 = 3.2000
+|S| = 2.0 x 5.6 - 3.2^2 = 0.9600;  ln|S| = -0.040822
+S^-1 = (1/0.96) x [[5.6, -3.2], [-3.2, 2.0]] = [[5.833333, -3.333333], [-3.333333, 2.083333]]
+ln(2 pi) = 1.837877
+
+Titik A = (5, 6), d = x - m = (1, 1)
+   d^T S^-1 d = 5.833333 x 1 + 2 x (-3.333333) x 1 + 2.083333 x 1 = 1.250000
+   log p multivariat = -ln(2 pi) - 1/2 ln|S| - 1/2 x 1.250000 = -1.837877 - (-0.020411) - 0.625000 = -2.442466
+   log p univariat = (-1.515512) + (-1.869608) = -3.385120
+   p multivariat = e^-2.4425 = 8.695e-02
+
+Titik B = (6, 3), d = x - m = (2, -2)
+   d^T S^-1 d = 5.833333 x 4 + 2 x (-3.333333) x -4 + 2.083333 x 4 = 58.333333
+   log p multivariat = -ln(2 pi) - 1/2 ln|S| - 1/2 x 58.333333 = -1.837877 - (-0.020411) - 29.166667 = -30.984133
+   log p univariat = (-2.265512) + (-2.137465) = -4.402977
+   p multivariat = e^-30.9841 = 3.498e-14
+
+Kesimpulan contoh: univariat menilai B hanya sedikit kurang wajar dari A, multivariat
+menilai B sangat tidak wajar karena melawan korelasi x1-x2 (x1 tinggi tetapi x2 rendah).
+
+======================================================================
+BAGIAN B - STUDI KASUS: DETEKSI ANOMALI VM MULTI-TENANT (DATA SIMULASI)
+======================================================================
+Rata-rata latih: CPU (%) 45.0, Memori (%) 60.0, Jaringan (MB/s) 30.1, Disk I/O (MB/s) 19.9
+Korelasi CPU-Jaringan dari data latih = 0.860
+   Univariat  : log(epsilon) =  -18.869 | uji: precision  56.5%  recall  43.3%  F1  49.1% | deteksi ekstrem  86.7%, pola janggal   0.0% | alarm palsu 2.0%
+   Multivariat: log(epsilon) =  -19.146 | uji: precision  98.3%  recall  96.7%  F1  97.5% | deteksi ekstrem  93.3%, pola janggal 100.0% | alarm palsu 0.1%
+   d =  10 fitur: perkalian peluang = 0 (underflow) pada   0.0% data; jumlah log tetap terhingga (min -70.5)
+   d =  50 fitur: perkalian peluang = 0 (underflow) pada   0.0% data; jumlah log tetap terhingga (min -322.9)
+   d = 100 fitur: perkalian peluang = 0 (underflow) pada   0.0% data; jumlah log tetap terhingga (min -628.9)
+   d = 110 fitur: perkalian peluang = 0 (underflow) pada   0.0% data; jumlah log tetap terhingga (min -693.0)
+   d = 115 fitur: perkalian peluang = 0 (underflow) pada   0.0% data; jumlah log tetap terhingga (min -724.3)
+   d = 120 fitur: perkalian peluang = 0 (underflow) pada   0.4% data; jumlah log tetap terhingga (min -752.4)
+   d = 125 fitur: perkalian peluang = 0 (underflow) pada  84.5% data; jumlah log tetap terhingga (min -780.7)
+   d = 130 fitur: perkalian peluang = 0 (underflow) pada 100.0% data; jumlah log tetap terhingga (min -813.8)
+   d = 140 fitur: perkalian peluang = 0 (underflow) pada 100.0% data; jumlah log tetap terhingga (min -875.0)
+   d = 160 fitur: perkalian peluang = 0 (underflow) pada 100.0% data; jumlah log tetap terhingga (min -999.9)
+   d = 200 fitur: perkalian peluang = 0 (underflow) pada 100.0% data; jumlah log tetap terhingga (min -1240.8)
+   [grafik tersimpan] grafik/mv_01_contoh_manual.png
+   [grafik tersimpan] grafik/mv_02_data_vm_dan_batas.png
+   [grafik tersimpan] grafik/mv_03_sebaran_log_p.png
+   [grafik tersimpan] grafik/mv_04_kinerja_deteksi.png
+   [grafik tersimpan] grafik/mv_05_kenapa_memakai_log.png
+
+Kesimpulan: log-densitas normal multivariat memakai kovarians, sehingga data yang
+melawan pola korelasi antar metrik terdeteksi sebagai anomali; bentuk log mencegah underflow.

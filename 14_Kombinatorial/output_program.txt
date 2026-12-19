@@ -1,0 +1,55 @@
+
+======================================================================
+BAGIAN A - CONTOH HITUNGAN KOMBINATORIK (cocokkan dengan perhitungan_manual.md)
+======================================================================
+1) Aturan perkalian N = n^L:
+   PIN 4 angka         : 10^4 = 10.000
+                         waktu terburuk = 10.000 / 10^10 = 0,0000 detik = < 1 detik
+                         entropi = 4 x log2(10) = 4 x 3,321928 = 13,2877 bit
+   8 huruf kecil       : 26^8 = 208.827.064.576
+                         waktu terburuk = 208.827.064.576 / 10^10 = 20,8827 detik = 21 detik
+                         entropi = 8 x log2(26) = 8 x 4,700440 = 37,6035 bit
+   8 karakter lengkap  : 94^8 = 6.095.689.385.410.816
+                         waktu terburuk = 6.095.689.385.410.816 / 10^10 = 609.568,9385 detik = 7,1 hari
+                         entropi = 8 x log2(94) = 8 x 6,554589 = 52,4367 bit
+   12 karakter lengkap : 94^12 = 475.920.314.814.253.376.475.136
+                         waktu terburuk = 475.920.314.814.253.376.475.136 / 10^10 = 47.592.031.481.425,3359 detik = 1,5 juta tahun
+                         entropi = 12 x log2(94) = 12 x 6,554589 = 78,6551 bit
+   cek 8 karakter : 609.568,9385 detik / 86.400 detik per hari = 7,0552 hari
+   cek 12 karakter: 47.592.031.481.425 detik / 31.536.000 detik per tahun = 1.509.133 tahun
+
+2) Permutasi tanpa pengulangan, 8 huruf kecil berbeda:
+   P(26, 8) = 26!/18! = 26x25x24x23x22x21x20x19 = 62.990.928.000
+   dibanding 26^8 = 208.827.064.576 -> boleh berulang 3,3152 kali lebih banyak
+
+3) Kombinasi: password 8 karakter berisi tepat 3 angka dan 5 huruf kecil:
+   posisi angka C(8, 3) = 8!/(3! 5!) = 56
+   jumlah = C(8,3) x 10^3 x 26^5 = 56 x 1000 x 11.881.376 = 665.357.056.000
+
+4) Inklusi-eksklusi, karakter {a, b, c, 1, 2}, panjang 3:
+   total = 5^3 = 125; hanya huruf = 3^3 = 27; hanya angka = 2^3 = 8
+   minimal 1 huruf DAN minimal 1 angka = 125 - 27 - 8 = 90
+   cek dengan mendaftar semua 125 password satu per satu = 90
+
+======================================================================
+BAGIAN B - STUDI KASUS: KEAMANAN PASSWORD
+======================================================================
+   huruf kecil             : L=4: < 1 detik | L=8: 21 detik | L=12: 110 hari | L=16: 138 ribu tahun
+   huruf kecil + besar     : L=4: < 1 detik | L=8: 1,5 jam | L=12: 1,2 ribu tahun | L=16: 9,1 miliar tahun
+   huruf + angka           : L=4: < 1 detik | L=8: 6,1 jam | L=12: 10 ribu tahun | L=16: 151 miliar tahun
+   huruf + angka + simbol  : L=4: < 1 detik | L=8: 7,1 hari | L=12: 1,5 juta tahun | L=16: 118 triliun tahun
+
+Cek klaim jurnal:
+   6 huruf kecil: 26^6 / 10^10 = 0,0309 detik  (jurnal: hitungan detik)
+   7 huruf kecil: 26^7 / 10^10 = 0,8032 detik  (jurnal: hitungan detik)
+   12 karakter lengkap: 1,5 juta tahun  (jurnal: lebih dari 1 juta tahun)
+
+Aturan 'minimal 1 huruf & 1 angka' (62 karakter, L = 8): 218.340.105.584.896 - 53.459.728.531.456 - 100.000.000 = 164.880.277.053.440 (75,52% dari semua)
+   [grafik tersimpan] grafik/komb_01_waktu_vs_panjang.png
+   [grafik tersimpan] grafik/komb_02_tabel_waktu_crack.png
+   [grafik tersimpan] grafik/komb_03_panjang_vs_jenis_karakter.png
+   [grafik tersimpan] grafik/komb_04_inklusi_eksklusi.png
+   [grafik tersimpan] grafik/komb_05_kecepatan_penyerang.png
+
+Kesimpulan: jumlah kemungkinan password = n^L naik eksponensial terhadap panjang L,
+sehingga panjang password paling menentukan keamanannya terhadap brute force.

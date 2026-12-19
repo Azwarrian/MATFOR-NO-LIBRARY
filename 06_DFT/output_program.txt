@@ -1,0 +1,52 @@
+
+======================================================================
+BAGIAN A - DFT DARI DEFINISI (cocokkan dengan perhitungan_manual.md)
+======================================================================
+(1) DFT 1-D, x = [1, 2, 3, 4], N = 4,  W4 = e^(-j pi/2) = -j
+    Matriks DFT W4 (baris k, kolom n):
+     [  1.0000,   1.0000,   1.0000,   1.0000]
+     [  1.0000, -1.0000j,  -1.0000,  1.0000j]
+     [  1.0000,  -1.0000,   1.0000,  -1.0000]
+     [  1.0000,  1.0000j,  -1.0000, -1.0000j]
+    X[0] = 1*(1.0000) + 2*(1.0000) + 3*(1.0000) + 4*(1.0000) = 10.0000   |X[0]| = 10.0000
+    X[1] = 1*(1.0000) + 2*(-1.0000j) + 3*(-1.0000) + 4*(1.0000j) = -2.0000+2.0000j   |X[1]| = 2.8284
+    X[2] = 1*(1.0000) + 2*(-1.0000) + 3*(1.0000) + 4*(-1.0000) = -2.0000   |X[2]| = 2.0000
+    X[3] = 1*(1.0000) + 2*(1.0000j) + 3*(-1.0000) + 4*(-1.0000j) = -2.0000-2.0000j   |X[3]| = 2.8284
+(2) IDFT kembali ke sinyal: ['1.0000', '2.0000', '3.0000', '4.0000']
+
+(3) DFT 2-D blok citra 2x2,  f = [[1, 2], [3, 4]]
+    F(0,0) = 10.0000
+    F(0,1) = -2.0000
+    F(1,0) = -4.0000
+    F(1,1) = 0.0000
+
+(4) Sisipkan 1 bit watermark (bit = 1) di koefisien F(1,1): F'(1,1) = F(1,1) + alpha, alpha = 4
+    F' = [['10.0000', '-2.0000'], ['-4.0000', '4.0000']]
+    citra ber-watermark f' = IDFT2(F') = [[2.0, 1.0], [2.0, 5.0]]
+    perubahan piksel = f' - f = [[1.0, -1.0], [-1.0, 1.0]]  (masing-masing alpha/4 = 1)
+(5) Ekstraksi: F'(1,1) - F(1,1) = 4.0000 - 0.0000 = 4.0000 > 0  -> bit = 1
+
+======================================================================
+BAGIAN B - STUDI KASUS: WATERMARKING CITRA DENGAN DFT (CITRA SINTETIS)
+======================================================================
+   [grafik tersimpan] grafik/dft_01_contoh_manual.png
+Citra host 128x128, watermark logo biner 16x16 = 256 bit
+Cek DFT dari definisi vs FFT radix-2: selisih maks = 9.17e-09 (hasilnya sama)
+PSNR citra ber-watermark DFT = 35.91 dB (>= 30 dB = tidak terlihat mata)
+PSNR citra ber-watermark LSB = 58.48 dB
+
+Korelasi watermark asli vs hasil ekstraksi (1 = sama persis):
+   Serangan                      DFT      LSB
+   Tanpa serangan             1.0000   1.0000
+   Noise Gaussian (sd 5)      0.9417  -0.0580
+   Kecerahan +30              1.0000   1.0000
+   Geser (5, 7) piksel        1.0000   0.0455
+   Blur rata-rata 3x3         1.0000  -0.0269
+   [grafik tersimpan] grafik/dft_02_spektrum_dft.png
+   [grafik tersimpan] grafik/dft_03_citra_berwatermark.png
+   [grafik tersimpan] grafik/dft_04_ekstraksi_serangan.png
+   [grafik tersimpan] grafik/dft_05_korelasi_ketahanan.png
+
+Kesimpulan: menyisipkan watermark di koefisien DFT (frekuensi tengah) membuatnya tak
+terlihat sekaligus tahan noise, perubahan kecerahan, dan pergeseran (magnitudo DFT tidak
+berubah bila citra digeser), sesuatu yang tidak dimiliki penyisipan langsung di piksel.

@@ -1,0 +1,50 @@
+
+======================================================================
+BAGIAN A - REGRESI LOGISTIK 6 DATA (cocokkan dengan perhitungan_manual.md)
+======================================================================
+x = [0, 1, 1, 2, 3, 4], y = [1, 1, 1, 0, 1, 0]
+LL pada b = (0, 0): semua p = 0.5 -> LL = 6 x ln(0.5) = 6 x -0.693147 = -4.158883
+Iterasi Newton-Raphson ke-1 (dari b = (0, 0)):
+   p awal = [0.5 0.5 0.5 0.5 0.5 0.5], W = p(1-p) = [0.25 0.25 0.25 0.25 0.25 0.25]
+   U = X^T (y - p) = [ 1.  -0.5]
+   I = X^T W X = [[1.5, 2.75], [2.75, 7.75]], det(I) = 4.062500
+   langkah = I^-1 U = [ 2.246154 -0.861538]
+   b(1) = [ 2.246154 -0.861538], LL(b(1)) = -2.675949
+      x = 0: z = 2.246154 + (-0.861538) x 0 = 2.246154, p = 0.904318, y = 1, suku = -0.100574
+      x = 1: z = 2.246154 + (-0.861538) x 1 = 1.384615, p = 0.799731, y = 1, suku = -0.223480
+      x = 1: z = 2.246154 + (-0.861538) x 1 = 1.384615, p = 0.799731, y = 1, suku = -0.223480
+      x = 2: z = 2.246154 + (-0.861538) x 2 = 0.523077, p = 0.627867, y = 0, suku = -0.988504
+      x = 3: z = 2.246154 + (-0.861538) x 3 = -0.338462, p = 0.416183, y = 1, suku = -0.876630
+      x = 4: z = 2.246154 + (-0.861538) x 4 = -1.200000, p = 0.231475, y = 0, suku = -0.263282
+Iterasi selanjutnya:
+   iterasi 2: b = (3.096641, -1.167619), LL = -2.565240
+   iterasi 3: b = (3.334593, -1.250591), LL = -2.560005
+   iterasi 4: b = (3.350406, -1.256008), LL = -2.559985
+   iterasi 5: b = (3.350471, -1.256030), LL = -2.559985
+   iterasi 6: b = (3.350471, -1.256030), LL = -2.559985
+   iterasi 7: b = (3.350471, -1.256030), LL = -2.559985
+MLE: b0 = 3.3505, b1 = -1.2560, SE(b1) = 0.9883, odds ratio e^b1 = 0.2848
+Uji rasio likelihood: G = 2 x (-2.559985 - (-4.158883)) = 3.1978; chi2(1; 0.05) = 3.841 -> p = 0.0737 (tidak signifikan)
+
+======================================================================
+BAGIAN B - STUDI KASUS: KETEPATAN WAKTU KEHADIRAN 35 MAHASISWA (DATA SIMULASI)
+======================================================================
+n = 35, tepat waktu = 19 (54.3%)
+Newton-Raphson konvergen dalam 7 iterasi
+LL(konstanta saja) = -24.1314, LL(model) = -17.0435, -2LL = 34.0869
+Uji rasio likelihood: G = 14.1759, db = 3, p = 0.0027  (jurnal: p = 0,003)
+Prediktor                           b      SE  Wald z       p      OR        IK 95% OR
+Konstanta                      2.1228  1.2169   1.744  0.0811   8.354    0.769 - 90.727
+Menunda persiapan (1 = ya)    -1.9163  0.8827  -2.171  0.0299   0.147    0.026 -  0.830
+Jarak tempuh (km)             -0.1892  0.0926  -2.043  0.0410   0.828    0.690 -  0.992
+Kendaraan pribadi (1 = ya)     1.7147  0.9552   1.795  0.0726   5.555    0.854 - 36.123
+(jurnal: menunda persiapan p = 0,028; OR = 0,196; IK 95% 0,046 - 0,842)
+Pseudo R^2 McFadden = 0.2937; ketepatan klasifikasi = 77.1%
+   [grafik tersimpan] grafik/ll_01_contoh_manual.png
+   [grafik tersimpan] grafik/ll_02_konvergensi_mle.png
+   [grafik tersimpan] grafik/ll_03_uji_rasio_likelihood.png
+   [grafik tersimpan] grafik/ll_04_odds_ratio.png
+   [grafik tersimpan] grafik/ll_05_peluang_prediksi.png
+
+Kesimpulan: log-likelihood mengukur seberapa cocok parameter dengan data; nilai b yang
+memaksimumkannya (MLE) dipakai jurnal untuk menaksir pengaruh tiap faktor dan menguji model.

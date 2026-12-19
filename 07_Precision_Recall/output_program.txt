@@ -1,0 +1,59 @@
+
+======================================================================
+BAGIAN A - CONTOH 1 KATA KUNCI (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Urutan hasil (R = relevan, N = tidak): R R N R R N R N N R
+Dokumen terambil = 10, relevan terambil (TP) = 6, tidak relevan terambil (FP) = 4
+Relevan di koleksi = 8, relevan yang tidak terambil (FN) = 2
+Precision = 6/10 = 0.6000   Recall = 6/8 = 0.7500   F1 = 0.6667
+
+Tabel P@k dan R@k:
+  k  dok  relevan s.d. k      P@k      R@k
+  1    R               1   1.0000   0.1250
+  2    R               2   1.0000   0.2500
+  3    N               2   0.6667   0.2500
+  4    R               3   0.7500   0.3750
+  5    R               4   0.8000   0.5000
+  6    N               4   0.6667   0.5000
+  7    R               5   0.7143   0.6250
+  8    N               5   0.6250   0.6250
+  9    N               5   0.5556   0.6250
+ 10    R               6   0.6000   0.7500
+Average Precision (AP) = (1.0000 + 1.0000 + 0.7500 + 0.8000 + 0.7143 + 0.6000) / 8 = 0.6080
+Precision terinterpolasi 11 titik recall:
+   R=0.0:1.0000, R=0.1:1.0000, R=0.2:1.0000, R=0.3:0.8000, R=0.4:0.8000, R=0.5:0.8000, R=0.6:0.7143, R=0.7:0.6000, R=0.8:0.0000, R=0.9:0.0000, R=1.0:0.0000
+   rata-rata 11 titik = 0.6104
+
+Rata-rata beberapa kata kunci (cara jurnal merangkum 10 kata kunci):
+   kata kunci 1: P = 0.6000, R = 0.7500
+   kata kunci 2: P = 0.9000, R = 0.6000
+   kata kunci 3: P = 1.0000, R = 0.9000
+   rata-rata P = 0.8333, rata-rata R = 0.7500
+
+======================================================================
+BAGIAN B - STUDI KASUS: EVALUASI PENCARIAN PERPUSTAKAAN DIGITAL (SIMULASI)
+======================================================================
+   [grafik tersimpan] grafik/pr_01_contoh_manual.png
+Koleksi simulasi: 2000 dokumen, 10 kata kunci bertema desain interior
+Sistem mengambil dokumen dengan skor kecocokan >= 2.98
+kata kunci          relevan  terambil        P        R       F1
+desain interior          39        33   0.9394   0.7949   0.8611
+furnitur                 54        52   0.9231   0.8889   0.9057
+pencahayaan              31        30   0.9333   0.9032   0.9180
+tata ruang               38        34   0.9118   0.8158   0.8611
+ergonomi                 37        31   0.9355   0.7838   0.8529
+warna ruang              29        22   0.9091   0.6897   0.7843
+material                 48        41   0.9268   0.7917   0.8539
+rumah minimalis          56        49   0.9796   0.8571   0.9143
+interior kafe            52        46   0.8913   0.7885   0.8367
+interior kantor          54        45   0.9778   0.8148   0.8889
+Rata-rata: Precision = 93.28%, Recall = 81.28%  (jurnal: precision 92,37%, recall 80,79%)
+   [grafik tersimpan] grafik/pr_02_per_kata_kunci.png
+   [grafik tersimpan] grafik/pr_03_tradeoff_ambang.png
+Ambang dengan F1 rata-rata terbaik = 2.83 (F1 = 0.8818)
+   [grafik tersimpan] grafik/pr_04_kurva_pr_dua_sistem.png
+   [grafik tersimpan] grafik/pr_05_akurasi_menyesatkan.png
+
+Kesimpulan: precision mengukur ketepatan hasil yang ditampilkan, recall mengukur
+kelengkapan. Keduanya diperlukan karena koleksi perpustakaan sangat tidak seimbang
+(dokumen relevan sedikit), sehingga akurasi biasa tidak informatif.

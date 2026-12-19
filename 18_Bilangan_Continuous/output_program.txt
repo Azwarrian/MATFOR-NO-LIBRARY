@@ -1,0 +1,44 @@
+
+======================================================================
+BAGIAN A - PERT PROYEK 5 AKTIVITAS (cocokkan dengan perhitungan_manual.md)
+======================================================================
+ Akt  a   m   b   te = (a+4m+b)/6        varians = ((b-a)/6)^2   ES    EF    LS    LF  slack
+  A   1   4   7   (1+16+7)/6 =  4.00      ((7-1)/6)^2 = 1.0000      0.0   4.0   0.0   4.0   0.0
+  B   3   6   9   (3+24+9)/6 =  6.00      ((9-3)/6)^2 = 1.0000      4.0  10.0   4.0  10.0   0.0
+  C   8  11  14   (8+44+14)/6 = 11.00      ((14-8)/6)^2 = 1.0000     10.0  21.0  10.0  21.0   0.0
+  D   4   7  10   (4+28+10)/6 =  7.00      ((10-4)/6)^2 = 1.0000     10.0  17.0  14.0  21.0   4.0
+  E   4   7  10   (4+28+10)/6 =  7.00      ((10-4)/6)^2 = 1.0000     21.0  28.0  21.0  28.0   0.0
+Jalur kritis: A - B - C - E, TE = 28.00 minggu
+Varians proyek = 1 + 1 + 1 + 1 = 4.00, sigma = 2.0000
+P(T <= 31): Z = (31 - 28) / 2 = 1.50 -> Phi(1.50) = 0.933193
+P(26 <= T <= 30): Z1 = -1.00, Z2 = 1.00 -> Phi(1.00) - Phi(-1.00) = 0.841345 - 0.158655 = 0.682689
+P(T <= 28) = Phi(0) = 0.5000  (peluang tepat waktu jika target = TE hanya 50%)
+Target dengan keyakinan 95%: T = TE + Z x sigma = 28 + 1.6449 x 2 = 31.2897 minggu
+
+======================================================================
+BAGIAN B - STUDI KASUS: PROYEK PERANGKAT LUNAK 11 AKTIVITAS (DATA SIMULASI)
+======================================================================
+   A Analisis kebutuhan       a= 3 m= 5 b=10  te= 5.500  var=1.361  ES=  0.00  slack= 0.00
+   B Desain sistem            a= 4 m= 6 b=12  te= 6.667  var=1.778  ES=  5.50  slack= 0.00
+   C Desain basis data        a= 2 m= 4 b= 8  te= 4.333  var=1.000  ES=  5.50  slack= 4.33
+   D Desain UI/UX             a= 3 m= 5 b= 9  te= 5.333  var=1.000  ES= 12.17  slack= 0.00
+   E Coding backend           a=10 m=15 b=26  te=16.000  var=7.111  ES= 12.17  slack= 2.00
+   F Coding frontend          a= 8 m=12 b=20  te=12.667  var=4.000  ES= 17.50  slack= 0.00
+   G Integrasi API            a= 3 m= 5 b=10  te= 5.500  var=1.361  ES= 30.17  slack= 0.00
+   H Pengujian                a= 4 m= 7 b=14  te= 7.667  var=2.778  ES= 35.67  slack= 0.00
+   I Perbaikan bug            a= 2 m= 4 b= 9  te= 4.500  var=1.361  ES= 43.33  slack= 0.00
+   J Dokumentasi              a= 3 m= 5 b= 8  te= 5.167  var=0.694  ES= 28.17  slack=14.50
+   K Deployment & pelatihan   a= 1 m= 2 b= 4  te= 2.167  var=0.250  ES= 47.83  slack= 0.00
+Jalur kritis: A - B - D - F - G - H - I - K; TE = 50.000 hari, sigma = 3.727 hari
+P(selesai <= 54 hari) = Phi((54 - 50.000) / 3.727) = Phi(1.073) = 0.8584
+Monte Carlo 20000 kali (durasi aktivitas ~ Beta kontinu): rata-rata 50.611 hari, simpangan baku 3.622, P(T <= 54) = 0.8253
+Indeks kritis (berapa % simulasi aktivitas berada di jalur terpanjang):
+   A 100%, B 97%, C 3%, D 71%, E 29%, F 71%, G 100%, H 100%, I 100%, J 0%, K 100%
+   [grafik tersimpan] grafik/kont_01_contoh_manual.png
+   [grafik tersimpan] grafik/kont_02_distribusi_durasi_aktivitas.png
+   [grafik tersimpan] grafik/kont_03_gantt_pert.png
+   [grafik tersimpan] grafik/kont_04_simulasi_monte_carlo.png
+   [grafik tersimpan] grafik/kont_05_peluang_vs_target.png
+
+Kesimpulan: durasi aktivitas dan proyek adalah variabel acak kontinu; dengan PERT dan
+distribusi normal, peluang proyek selesai sebelum tenggat dapat dihitung, bukan ditebak.

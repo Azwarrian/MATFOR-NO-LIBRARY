@@ -1,0 +1,66 @@
+
+======================================================================
+BAGIAN A - CONTOH HITUNGAN (cocokkan dengan perhitungan_manual.md)
+======================================================================
+(1) Distribusi Poisson, lambda = 3.0 penumpang per 5 menit
+    e^(-3) = 0.049787
+    P(X = 0) = e^-3 x 3^0 / 0! = 0.049787 x 1 / 1 = 0.049787
+    P(X = 1) = e^-3 x 3^1 / 1! = 0.049787 x 3 / 1 = 0.149361
+    P(X = 2) = e^-3 x 3^2 / 2! = 0.049787 x 9 / 2 = 0.224042
+    P(X = 3) = e^-3 x 3^3 / 3! = 0.049787 x 27 / 6 = 0.224042
+    P(X = 4) = e^-3 x 3^4 / 4! = 0.049787 x 81 / 24 = 0.168031
+    P(X = 5) = e^-3 x 3^5 / 5! = 0.049787 x 243 / 120 = 0.100819
+    P(X >= 6) = 1 - (jumlah P(0..5) = 0.916082) = 0.083918
+    P(X <= 2) = 0.049787 + 0.149361 + 0.224042 = 0.423190
+    P(X > 4) = 1 - 0.815263 = 0.184737
+
+(2) Uji kecocokan Poisson, 50 interval 5 menit:
+    O = [2, 7, 11, 12, 9, 5, 4] (k = 0..5, >=6), n = 50, jumlah k x O = 150 (k >= 6 dihitung 6) -> lambda topi = 3.0000
+    k = 0: p = 0.049787, E = 50 x p = 2.4894, O = 2
+    k = 1: p = 0.149361, E = 50 x p = 7.4681, O = 7
+    k = 2: p = 0.224042, E = 50 x p = 11.2021, O = 11
+    k = 3: p = 0.224042, E = 50 x p = 11.2021, O = 12
+    k = 4: p = 0.168031, E = 50 x p = 8.4016, O = 9
+    k = 5: p = 0.100819, E = 50 x p = 5.0409, O = 5
+    k = >=6: p = 0.083918, E = 50 x p = 4.1959, O = 4
+    kelompok 0-1: O =  9, E = 9.9574, (O-E)^2/E = (9 - 9.9574)^2 / 9.9574 = 0.092056
+    kelompok   2: O = 11, E = 11.2021, (O-E)^2/E = (11 - 11.2021)^2 / 11.2021 = 0.003646
+    kelompok   3: O = 12, E = 11.2021, (O-E)^2/E = (12 - 11.2021)^2 / 11.2021 = 0.056834
+    kelompok   4: O =  9, E = 8.4016, (O-E)^2/E = (9 - 8.4016)^2 / 8.4016 = 0.042626
+    kelompok >=5: O =  9, E = 9.2368, (O-E)^2/E = (9 - 9.2368)^2 / 9.2368 = 0.006073
+    chi-kuadrat = 0.201234, db = 5 - 1 - 1 = 3, nilai kritis 5% = 7.815
+    -> 0.2012 < 7.815, data cocok dengan distribusi Poisson
+
+(3) Antrian loket: lambda = 36/jam, mu = 40/jam
+    M/M/1: rho = 36/40 = 0.90
+           P0 = 1 - rho = 0.10; P1 = (1-rho) rho = 0.0900; P2 = (1-rho) rho^2 = 0.0810
+           L = rho/(1-rho) = 9.0000; Lq = rho^2/(1-rho) = 8.1000
+           W = 1/(mu-lambda) = 1/4 = 0.2500 jam = 15.00 menit
+           Wq = lambda/(mu(mu-lambda)) = 36/(40x4) = 0.2250 jam = 13.50 menit
+    M/M/2: r = lambda/mu = 0.90, rho = r/2 = 0.45
+           P0 = [1 + 0.90 + 0.90^2/(2! x (1-0.45))]^-1 = [1.900000 + 0.736364]^-1 = 0.379310
+           Lq = P0 r^2 rho / (2! (1-rho)^2) = 0.379310 x 0.8100 x 0.45 / (2 x 0.3025) = 0.228527
+           Wq = Lq/lambda = 0.006348 jam = 0.3809 menit
+           W = Wq + 1/mu = 0.031348 jam = 1.8809 menit
+           L = lambda W = 1.128527
+
+======================================================================
+BAGIAN B - STUDI KASUS: LOKET TIKET STASIUN (DATA SIMULASI)
+======================================================================
+   1 loket: Wq simulasi  13.92 menit (teori  13.50) | W simulasi  15.42 menit (teori  15.00) | rho = 0.90
+   2 loket: Wq simulasi   0.38 menit (teori   0.38) | W simulasi   1.88 menit (teori   1.88) | rho = 0.45
+   3 loket: Wq simulasi   0.05 menit (teori   0.05) | W simulasi   1.55 menit (teori   1.55) | rho = 0.30
+   Kedatangan per 5 menit (simulasi 120000 interval): rata-rata 2.9967, varians 3.0008 (Poisson: keduanya = 3)
+   biaya per jam 1 loket: loket Rp50.000 + menunggu Rp270.000 = Rp320.000
+   biaya per jam 2 loket: loket Rp100.000 + menunggu Rp33.856 = Rp133.856
+   biaya per jam 3 loket: loket Rp150.000 + menunggu Rp27.900 = Rp177.900
+   biaya per jam 4 loket: loket Rp200.000 + menunggu Rp27.125 = Rp227.125
+   -> jumlah loket optimal = 2 (sama dengan kesimpulan jurnal: M/M/2)
+   [grafik tersimpan] grafik/disk_01_distribusi_poisson.png
+   [grafik tersimpan] grafik/disk_02_uji_kecocokan_poisson.png
+   [grafik tersimpan] grafik/disk_03_orang_dalam_sistem.png
+   [grafik tersimpan] grafik/disk_04_kinerja_antrian.png
+   [grafik tersimpan] grafik/disk_05_jumlah_loket_optimal.png
+
+Kesimpulan: banyak kedatangan per interval adalah variabel acak diskrit berdistribusi Poisson;
+dengan model antrian M/M/c dapat dihitung jumlah loket yang paling efisien.

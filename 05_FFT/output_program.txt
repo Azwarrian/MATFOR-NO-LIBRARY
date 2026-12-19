@@ -1,0 +1,52 @@
+
+======================================================================
+BAGIAN A - FFT 8 TITIK LANGKAH DEMI LANGKAH (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Sinyal x[n] = [4, 2, 0, -2, -4, -2, 0, 2],  N = 8,  fs = 800 Hz
+Urutan bit-reversal indeks : [0, 4, 2, 6, 1, 5, 3, 7]
+x setelah bit-reversal     : [4, -4, 0, 0, 2, -2, -2, 2]
+Faktor twiddle W8^k = e^(-j 2 pi k / 8):
+   W8^0 = 1.0000
+   W8^1 = 0.7071-0.7071j
+   W8^2 = -1.0000j
+   W8^3 = -0.7071-0.7071j
+input (bit-reversal):
+   [4.0000, -4.0000, 0.0000, 0.0000, 2.0000, -2.0000, -2.0000, 2.0000]
+tahap 1 (butterfly 2 titik, W2^0 = 1):
+   [0.0000, 8.0000, 0.0000, 0.0000, 0.0000, 4.0000, 0.0000, -4.0000]
+tahap 2 (butterfly 4 titik, W4^0 = 1, W4^1 = -j):
+   [0.0000, 8.0000, 0.0000, 8.0000, 0.0000, 4.0000+4.0000j, 0.0000, 4.0000-4.0000j]
+tahap 3 (butterfly 8 titik, W8^k):
+   [0.0000, 13.6569, 0.0000, 2.3431, 0.0000, 2.3431, 0.0000, 13.6569]
+
+Hasil akhir X[k], |X[k]| dan frekuensi f_k = k*fs/N:
+   k=0: X =           0.0000   |X| =   0.0000   f =     0 Hz
+   k=1: X =          13.6569   |X| =  13.6569   f =   100 Hz
+   k=2: X =           0.0000   |X| =   0.0000   f =   200 Hz
+   k=3: X =           2.3431   |X| =   2.3431   f =   300 Hz
+   k=4: X =           0.0000   |X| =   0.0000   f =   400 Hz
+   k=5: X =           2.3431   |X| =   2.3431   f =   500 Hz
+   k=6: X =           0.0000   |X| =   0.0000   f =   600 Hz
+   k=7: X =          13.6569   |X| =  13.6569   f =   700 Hz
+Frekuensi dominan (k = 1..N/2) = k 1 -> 100 Hz
+Cek dengan DFT langsung: selisih maks = 1.21e-14
+Perkalian kompleks: DFT = N^2 = 64,  FFT = (N/2)*log2(N) = 12
+
+======================================================================
+BAGIAN B - STUDI KASUS: IDENTIFIKASI SUARA DARI FREKUENSI DOMINAN (SINTETIS)
+======================================================================
+   [grafik tersimpan] grafik/fft_01_contoh_manual.png
+30 rekaman sintetis (10 pria, 10 wanita, 10 anak), fs = 8000 Hz, N = 4096
+Resolusi frekuensi = fs/N = 1.95 Hz
+Aturan: f_dominan < 165 Hz -> Pria, 165-255 Hz -> Wanita, > 255 Hz -> Anak
+Rata-rata selisih f_dominan vs F0 sebenarnya = 0.47 Hz
+Akurasi identifikasi rekaman jernih      : 100.00%
+Akurasi identifikasi rekaman 'terkompresi': 66.67%  (jurnal juga menemukan akurasi turun pada rekaman terkompresi)
+   [grafik tersimpan] grafik/fft_02_sinyal_waktu.png
+   [grafik tersimpan] grafik/fft_03_spektrum.png
+   [grafik tersimpan] grafik/fft_04_identifikasi_suara.png
+   [grafik tersimpan] grafik/fft_05_kecepatan_dft_vs_fft.png
+Waktu N=4096: DFT langsung 2250.5 ms, FFT 3.73 ms
+
+Kesimpulan: FFT mengubah sinyal suara ke domain frekuensi dengan cepat sehingga frekuensi
+dominan (ciri suara pria/wanita/anak) mudah dibaca dan diklasifikasikan.

@@ -1,0 +1,47 @@
+
+======================================================================
+BAGIAN A - CONTOH 3x3 PIKSEL (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Reflektan NIR (Band 5): [[0.45, 0.4, 0.3], [0.35, 0.5, 0.2], [0.25, 0.15, 0.05]]
+Reflektan Red (Band 4): [[0.05, 0.1, 0.1], [0.15, 0.1, 0.2], [0.15, 0.1, 0.1]]
+
+Perhitungan NDVI tiap piksel:
+   (1,1): (0.45 - 0.05) / (0.45 + 0.05) = 0.40 / 0.50 = 0.8000  -> Vegetasi rapat
+   (1,2): (0.40 - 0.10) / (0.40 + 0.10) = 0.30 / 0.50 = 0.6000  -> Vegetasi rapat
+   (1,3): (0.30 - 0.10) / (0.30 + 0.10) = 0.20 / 0.40 = 0.5000  -> Vegetasi rapat
+   (2,1): (0.35 - 0.15) / (0.35 + 0.15) = 0.20 / 0.50 = 0.4000  -> Vegetasi rapat
+   (2,2): (0.50 - 0.10) / (0.50 + 0.10) = 0.40 / 0.60 = 0.6667  -> Vegetasi rapat
+   (2,3): (0.20 - 0.20) / (0.20 + 0.20) = 0.00 / 0.40 = 0.0000  -> Non-vegetasi
+   (3,1): (0.25 - 0.15) / (0.25 + 0.15) = 0.10 / 0.40 = 0.2500  -> Vegetasi jarang
+   (3,2): (0.15 - 0.10) / (0.15 + 0.10) = 0.05 / 0.25 = 0.2000  -> Vegetasi jarang
+   (3,3): (0.05 - 0.10) / (0.05 + 0.10) = -0.05 / 0.15 = -0.3333  -> Air/awan
+
+Jumlah piksel per kelas: {'Air/awan': 1, 'Non-vegetasi': 1, 'Vegetasi jarang': 2, 'Vegetasi rapat': 5}
+Piksel vegetasi (NDVI >= 0,2) = 7 -> luas = 7 x 900 m2 = 6300 m2
+
+Tahun berikutnya piksel (2,3): NIR 0,40, Red 0,10 -> NDVI = 0.6000 -> Vegetasi rapat
+Piksel vegetasi baru = 8 -> luas = 7200 m2
+Perubahan luas = 7200 - 6300 = 900 m2 = 14.29% dari luas awal
+
+Sifat rasio: bila piksel (1,1) tertutup bayangan (kedua band x 0,5):
+   NDVI = (0.225 - 0.025) / (0.225 + 0.025) = 0.8000  (tetap sama)
+
+======================================================================
+BAGIAN B - STUDI KASUS: PERUBAHAN LAHAN HIJAU 2015 vs 2020 (CITRA SIMULASI)
+======================================================================
+   [grafik tersimpan] grafik/ndvi_01_contoh_manual.png
+Citra 200x200 piksel Landsat (30 m) = 36.00 km2
+Tahun 2015: Air/awan 2.19 km2, Non-vegetasi 12.35 km2, Vegetasi jarang 4.40 km2, Vegetasi rapat 17.06 km2
+Tahun 2020: Air/awan 1.99 km2, Non-vegetasi 10.30 km2, Vegetasi jarang 3.71 km2, Vegetasi rapat 20.01 km2
+Luas vegetasi 2015 = 21.46 km2, 2020 = 23.71 km2
+Perubahan = +2.26 km2 = +10.52%  (jurnal: Kota Bogor +4,46 km2, laju perubahan 14,4%)
+Ketepatan NDVI memisahkan vegetasi vs bukan vegetasi (2020) = 91.19%
+   [grafik tersimpan] grafik/ndvi_02_komposit_false_color.png
+   [grafik tersimpan] grafik/ndvi_03_peta_ndvi_dan_perubahan.png
+   [grafik tersimpan] grafik/ndvi_04_luas_per_kelas.png
+   [grafik tersimpan] grafik/ndvi_05_kenapa_ndvi.png
+   [grafik tersimpan] grafik/ndvi_06_histogram_ndvi.png
+
+Kesimpulan: NDVI memanfaatkan sifat daun (memantulkan NIR, menyerap Red). Karena berupa
+rasio, NDVI tidak terpengaruh terang-gelap citra, sehingga luas lahan hijau antar tahun
+bisa dihitung dan dibandingkan secara otomatis.

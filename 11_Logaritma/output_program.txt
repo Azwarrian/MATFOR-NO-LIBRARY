@@ -1,0 +1,58 @@
+
+======================================================================
+BAGIAN A - TRANSFORMASI LOG CITRA 3x3 (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Citra asal r:
+[[  0   5  10]
+ [ 20  30  40]
+ [ 60  80 100]]
+
+c = 255 / log10(1 + 255) = 255 / 2.408240 = 105.886458
+
+   r    1+r   log10(1+r)   s = c x log10(1+r)   dibulatkan
+     0     1   0.000000         0.0000            0
+     5     6   0.778151        82.3957           82
+    10    11   1.041393       110.2694          110
+    20    21   1.322219       140.0051          140
+    30    31   1.491362       157.9150          158
+    40    41   1.612784       170.7720          171
+    60    61   1.785330       189.0423          189
+    80    81   1.908485       202.0827          202
+   100   101   2.004321       212.2305          212
+
+Citra hasil s:
+[[  0  82 110]
+ [140 158 171]
+ [189 202 212]]
+
+Rata-rata kecerahan: sebelum = 38.3333, sesudah = 140.4444
+Beda r = 0 dan r = 5   : sebelum 5, sesudah 82
+Beda r = 80 dan r = 100: sebelum 20, sesudah 10
+Kemiringan ds/dr di r =   0: c / ((1 + r) x ln10) = 105.886458 / (1 x 2.302585) = 45.9859
+Kemiringan ds/dr di r =  50: c / ((1 + r) x ln10) = 105.886458 / (51 x 2.302585) = 0.9017
+Kemiringan ds/dr di r = 200: c / ((1 + r) x ln10) = 105.886458 / (201 x 2.302585) = 0.2288
+
+Cek basis lain (ln): c' = 255 / ln256 = 45.985904; s(5) = c' x ln 6 = 82.3957  (sama dengan 82.3957)
+
+======================================================================
+BAGIAN B - STUDI KASUS: CITRA DIGITAL GELAP (CITRA SIMULASI)
+======================================================================
+Citra gelap: min 0, maks 71, rata-rata 31.73, 69.3% piksel < 50
+Metode                       rata-rata kontras(sd) %piksel<50  entropi detail gelap
+Citra gelap (input)              31.73       22.11       69.3    5.301         2.66
+Negatif                         223.27       22.11        0.0    5.301         2.66
+Transformasi log                142.41       47.25        2.2    5.188        16.81
+Contrast stretching             114.00       79.37       42.3    5.301         9.53
+Bit-plane slicing (bit 5)       138.08      127.06       45.8    0.995         2.04
+Histogram equalization          130.14       73.61       18.0    5.282        21.72
+   [grafik tersimpan] grafik/log_01_contoh_manual.png
+   [grafik tersimpan] grafik/log_02_kurva_transformasi.png
+   [grafik tersimpan] grafik/log_03_hasil_citra.png
+   [grafik tersimpan] grafik/log_04_histogram.png
+   [grafik tersimpan] grafik/log_05_perbandingan_metrik.png
+Spektrum Fourier: nilai maks / median = 1,595 kali -> setelah log10(1+|F|) rentangnya 0.00..6.36
+   [grafik tersimpan] grafik/log_06_log_untuk_rentang_lebar.png
+
+Kesimpulan: transformasi log s = c·log(1+r) memperbesar perbedaan antar nilai gelap
+(kemiringan > 1 untuk r kecil), sehingga detail citra gelap kembali terlihat.
+Histogram equalization menyebarkan histogram paling merata (hasil terbaik di jurnal).

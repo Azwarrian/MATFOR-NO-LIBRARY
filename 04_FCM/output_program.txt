@@ -1,0 +1,75 @@
+
+======================================================================
+BAGIAN A - CONTOH KECIL FCM (cocokkan dengan perhitungan_manual.md)
+======================================================================
+Data: [[1.0, 2.0], [2.0, 1.0], [2.0, 3.0], [7.0, 8.0], [8.0, 7.0], [8.0, 9.0]]
+Matriks keanggotaan awal U0 (kolom = klaster 1, 2): [[0.7, 0.3], [0.6, 0.4], [0.8, 0.2], [0.3, 0.7], [0.2, 0.8], [0.4, 0.6]]
+
+Iterasi 1, langkah 1 - u^2 dan u^2 * x:
+ i |   u1^2  u1^2*x1  u1^2*x2 |   u2^2  u2^2*x1  u2^2*x2
+ 1 |   0.49     0.49     0.98 |   0.09     0.09     0.18
+ 2 |   0.36     0.72     0.36 |   0.16     0.32     0.16
+ 3 |   0.64     1.28     1.92 |   0.04     0.08     0.12
+ 4 |   0.09     0.63     0.72 |   0.49     3.43     3.92
+ 5 |   0.04     0.32     0.28 |   0.64     5.12     4.48
+ 6 |   0.16     1.28     1.44 |   0.36     2.88     3.24
+SUM|   1.78     4.72     5.70 |   1.78    11.92    12.10
+
+Langkah 2 - pusat klaster V:
+   V1 = (2.651685, 3.202247)
+   V2 = (6.696629, 6.797753)
+
+Langkah 3 - jarak kuadrat d^2 ke tiap pusat, dan d^2 * u^2:
+ i |      d1^2  d1^2*u1^2 |      d2^2  d2^2*u2^2
+ 1 |    4.1735     2.0450 |   55.4700     4.9923
+ 2 |    5.2746     1.8989 |   55.6723     8.9076
+ 3 |    0.4656     0.2980 |   36.4813     1.4593
+ 4 |   41.9263     3.7734 |    1.5374     0.7533
+ 5 |   43.0274     1.7211 |    1.7397     1.1134
+ 6 |   62.2184     9.9549 |    6.5487     2.3575
+Langkah 4 - fungsi objektif P1 = 39.2746
+
+Langkah 5 - keanggotaan baru u_ik = (1/d_ik^2) / SUM_j (1/d_ij^2):
+ i |   1/d1^2   1/d2^2   jumlah |     u1     u2
+ 1 |   0.2396   0.0180   0.2576 | 0.9300 0.0700
+ 2 |   0.1896   0.0180   0.2076 | 0.9135 0.0865
+ 3 |   2.1478   0.0274   2.1752 | 0.9874 0.0126
+ 4 |   0.0239   0.6504   0.6743 | 0.0354 0.9646
+ 5 |   0.0232   0.5748   0.5981 | 0.0389 0.9611
+ 6 |   0.0161   0.1527   0.1688 | 0.0952 0.9048
+
+Konvergen (5 iterasi, xi = 1e-5): P = 5.2592
+   V1 = (1.6628, 1.9971)
+   V2 = (7.6620, 8.0019)
+   Keanggotaan akhir u1: [0.9946, 0.9865, 0.9808, 0.0067, 0.0169, 0.0123]
+   Klaster (u terbesar): [1, 1, 1, 2, 2, 2]
+   PCI = 0.9757
+
+======================================================================
+BAGIAN B - STUDI KASUS: PENGELOMPOKAN 38 KAB/KOTA (DATA SIMULASI)
+======================================================================
+   [grafik tersimpan] grafik/fcm_01_contoh_manual.png
+Data: 38 kab/kota x 5 indikator kesejahteraan (distandarisasi z-score)
+   c =  3: PCI = 0.7362  (iterasi 12)
+   c =  4: PCI = 0.6214  (iterasi 18)
+   c =  5: PCI = 0.5293  (iterasi 34)
+   c =  6: PCI = 0.5138  (iterasi 26)
+   c =  7: PCI = 0.4767  (iterasi 24)
+   c =  8: PCI = 0.4632  (iterasi 99)
+   c =  9: PCI = 0.4836  (iterasi 34)
+   c = 10: PCI = 0.4745  (iterasi 26)
+-> c terbaik (PCI terbesar) = 3  (jurnal: c = 3, PCI 0,531075)
+
+Hasil FCM c = 3:
+   Sejahtera tinggi :  9 wilayah | pusat: Penduduk miskin=5.9, IPM=81.0, Pengangguran terbuka=5.7, Rata-rata lama sekolah=10.0, Pengeluaran/kapita=14.6
+   Sejahtera sedang : 16 wilayah | pusat: Penduduk miskin=11.2, IPM=72.1, Pengangguran terbuka=4.8, Rata-rata lama sekolah=8.0, Pengeluaran/kapita=11.1
+   Sejahtera rendah : 13 wilayah | pusat: Penduduk miskin=15.5, IPM=64.6, Pengangguran terbuka=3.3, Rata-rata lama sekolah=6.8, Pengeluaran/kapita=9.5
+   Wilayah 'perbatasan' (keanggotaan maks < 0,6): ['W33']
+   [grafik tersimpan] grafik/fcm_02_pci_vs_c.png
+   [grafik tersimpan] grafik/fcm_03_konvergensi.png
+   [grafik tersimpan] grafik/fcm_04_matriks_keanggotaan.png
+   [grafik tersimpan] grafik/fcm_05_profil_klaster.png
+   [grafik tersimpan] grafik/fcm_06_peta_klaster.png
+
+Kesimpulan: FCM tidak memaksa wilayah masuk satu klaster saja. Wilayah 'perbatasan'
+terlihat dari derajat keanggotaannya, sehingga kebijakan bisa lebih hati-hati.

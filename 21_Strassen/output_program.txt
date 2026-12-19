@@ -1,0 +1,43 @@
+
+======================================================================
+BAGIAN A - STRASSEN 2x2 (cocokkan dengan perhitungan_manual.md)
+======================================================================
+A = [[1, 3], [7, 5]],  B = [[6, 8], [4, 2]]
+   M1 = (1 + 5)(6 + 2) = 6 x 8 = 48
+   M2 = (7 + 5) x 6 = 12 x 6 = 72
+   M3 = 1 x (8 - 2) = 1 x 6 = 6
+   M4 = 5 x (4 - 6) = 5 x (-2) = -10
+   M5 = (1 + 3) x 2 = 4 x 2 = 8
+   M6 = (7 - 1)(6 + 8) = 6 x 14 = 84
+   M7 = (3 - 5)(4 + 2) = (-2) x 6 = -12
+   C11 = M1 + M4 - M5 + M7 = 48 + (-10) - 8 + (-12) = 18
+   C12 = M3 + M5 = 6 + 8 = 14
+   C21 = M2 + M4 = 72 + (-10) = 62
+   C22 = M1 - M2 + M3 + M6 = 48 - 72 + 6 + 84 = 66
+   Cek cara biasa (8 perkalian): [[18, 14], [62, 66]] -> sama: True
+   Banyak perkalian: Strassen 7, cara biasa 8 (penjumlahan/pengurangan: Strassen 18, biasa 4)
+
+======================================================================
+BAGIAN B - STUDI KASUS: MENGAPA 7 PERKALIAN PENTING (+ PANDANGAN TENSOR JURNAL)
+======================================================================
+Tensor perkalian 2x2: ukuran (4, 4, 4), berisi 8 angka 1 (= 8 perkalian cara biasa)
+Dekomposisi Strassen rank 7: jumlah u_r x v_r x w_r (r = 1..7) sama dengan tensor: True
+   n = 64: selisih maksimum Strassen vs perkalian biasa = 3.55e-14 (galat pembulatan)
+   n = 256: selisih maksimum Strassen vs perkalian biasa = 5.54e-13 (galat pembulatan)
+   n =     2: biasa               8 | Strassen penuh               7 | hemat  12.5%
+   n =     4: biasa              64 | Strassen penuh              49 | hemat  23.4%
+   n =    64: biasa         262,144 | Strassen penuh         117,649 | hemat  55.1%
+   n =  1024: biasa   1,073,741,824 | Strassen penuh     282,475,249 | hemat  73.7%
+   n =  4096: biasa  68,719,476,736 | Strassen penuh  13,841,287,201 | hemat  79.9%
+   waktu n =   64 (batas rekursi 32): blok biasa      5.3 ms | Strassen      5.4 ms | rasio 1.01
+   waktu n =  128 (batas rekursi 32): blok biasa     46.7 ms | Strassen     38.7 ms | rasio 0.83
+   waktu n =  256 (batas rekursi 32): blok biasa    365.5 ms | Strassen    297.0 ms | rasio 0.81
+   [grafik tersimpan] grafik/str_01_contoh_manual.png
+   [grafik tersimpan] grafik/str_02_jumlah_perkalian.png
+   [grafik tersimpan] grafik/str_03_dekomposisi_tensor.png
+   [grafik tersimpan] grafik/str_04_waktu_rekursif.png
+   [grafik tersimpan] grafik/str_05_hasil_alphatensor.png
+
+Kesimpulan: Strassen mengganti 8 perkalian blok dengan 7, sehingga kompleksitas turun dari
+O(n^3) ke O(n^2.807). Jurnal memakai pandangan dekomposisi tensor untuk mencari algoritma serupa
+yang lebih hemat lagi (misalnya 47 perkalian untuk matriks 4x4 dalam aritmetika modulo 2).
